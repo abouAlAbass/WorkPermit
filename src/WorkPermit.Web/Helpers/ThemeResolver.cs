@@ -19,7 +19,7 @@ internal sealed class ThemeResolver(IDispatcher dispatcher) : IThemeResolver
     public async Task<ResolvedTheme> ResolveAsync(HttpContext httpContext, CancellationToken cancellationToken)
     {
         var settingsResult = await dispatcher.QueryAsync(new GetOrganizationSettingsQuery(), cancellationToken);
-        var defaultTheme = settingsResult.IsSuccess ? settingsResult.Value.DefaultTheme : ThemeMode.Light;
+        var defaultTheme = settingsResult.IsSuccess ? settingsResult.Value.DefaultTheme : ThemeMode.Sap;
         var brandColor = settingsResult.IsSuccess ? settingsResult.Value.BrandColorKey : "indigo";
 
         var themeMode = defaultTheme;
@@ -50,7 +50,7 @@ internal sealed class ThemeResolver(IDispatcher dispatcher) : IThemeResolver
         ThemeMode.EmeraldSlate => "emerald-slate",
         ThemeMode.Claude => "claude",
         ThemeMode.Sap => "sap",
-        _ => "light"
+        _ => "sap"
     };
 
     public static bool TryParseThemeKey(string? key, out ThemeMode mode)
@@ -64,7 +64,7 @@ internal sealed class ThemeResolver(IDispatcher dispatcher) : IThemeResolver
             "emerald-slate" => ThemeMode.EmeraldSlate,
             "claude" => ThemeMode.Claude,
             "sap" => ThemeMode.Sap,
-            _ => ThemeMode.Light
+            _ => ThemeMode.Sap
         };
 
         return key?.ToLowerInvariant() is "system" or "light" or "dark" or "corporate-blue" or "emerald-slate" or "claude" or "sap";

@@ -65,4 +65,35 @@ internal sealed class EmailOutboxService(
         dbContext.EmailOutboxMessages.Add(message);
         return Result.Success(message.Id);
     }
+
+    public Task<Guid> EnqueueFailedAsync(
+        string templateCode,
+        string recipientEmail,
+        string? recipientName,
+        string subject,
+        string htmlBody,
+        string textBody,
+        bool containsSensitiveContent,
+        string error,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var utcNow = dateTimeProvider.UtcNow;
+        var message = EmailOutboxMessage.Create(
+            templateCode,
+            recipientEmail,
+            recipientName,
+            subject,
+            htmlBody,
+            textBody,
+            containsSensitiveContent,
+            emailOptions.Value.MaxAttempts,
+            correlationContext.CorrelationId,
+            utcNow);
+
+        message.MarkAttemptFailed(error, utcNow);
+        dbContext.EmailOutboxMessages.Add(message);
+        return Task.FromResult(message.Id);
+    }
 }

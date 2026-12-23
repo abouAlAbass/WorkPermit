@@ -36,6 +36,17 @@ public interface IEmailOutboxService
         string? recipientName,
         IReadOnlyDictionary<string, string> variables,
         CancellationToken cancellationToken);
+
+    Task<Guid> EnqueueFailedAsync(
+        string templateCode,
+        string recipientEmail,
+        string? recipientName,
+        string subject,
+        string htmlBody,
+        string textBody,
+        bool containsSensitiveContent,
+        string error,
+        CancellationToken cancellationToken);
 }
 
 public interface IEmailQueueLock

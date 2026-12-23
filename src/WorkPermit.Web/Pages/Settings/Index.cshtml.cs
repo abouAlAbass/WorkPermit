@@ -62,7 +62,7 @@ public sealed class IndexModel(
 
     public sealed class SettingsInput
     {
-        public ThemeMode DefaultTheme { get; set; } = ThemeMode.Light;
+        public ThemeMode DefaultTheme { get; set; } = ThemeMode.Sap;
 
         public string BrandColorKey { get; set; } = "indigo";
     }

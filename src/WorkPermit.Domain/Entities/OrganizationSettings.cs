@@ -20,7 +20,7 @@ public sealed class OrganizationSettings
 
     public int Id { get; private set; } = SingletonId;
 
-    public ThemeMode DefaultTheme { get; private set; } = ThemeMode.Light;
+    public ThemeMode DefaultTheme { get; private set; } = ThemeMode.Sap;
 
     public string BrandColorKey { get; private set; } = "indigo";
 
@@ -33,7 +33,7 @@ public sealed class OrganizationSettings
         return new OrganizationSettings
         {
             Id = SingletonId,
-            DefaultTheme = ThemeMode.Light,
+            DefaultTheme = ThemeMode.Sap,
             BrandColorKey = "indigo",
             UpdatedAtUtc = utcNow
         };

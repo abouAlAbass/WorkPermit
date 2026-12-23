@@ -26,7 +26,7 @@ internal sealed class OrganizationSettingsService(
             .Where(s => s.Id == OrganizationSettings.SingletonId)
             .Select(s => new OrganizationSettingsDto(s.DefaultTheme, s.BrandColorKey, s.UpdatedAtUtc))
             .FirstOrDefaultAsync(cancellationToken)
-            ?? new OrganizationSettingsDto(ThemeMode.Light, "indigo", dateTimeProvider.UtcNow);
+            ?? new OrganizationSettingsDto(ThemeMode.Sap, "indigo", dateTimeProvider.UtcNow);
 
         cache.Set(CacheKey, dto, TimeSpan.FromMinutes(10));
         return dto;

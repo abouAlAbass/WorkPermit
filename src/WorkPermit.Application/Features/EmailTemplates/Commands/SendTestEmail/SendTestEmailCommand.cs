@@ -1,5 +1,6 @@
 using System.Text.Json;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 using WorkPermit.Application.Common.Cqrs;
 using WorkPermit.Application.Common.Interfaces;
 using WorkPermit.Domain.Common;
@@ -26,7 +27,10 @@ public sealed class SendTestEmailCommandValidator : AbstractValidator<SendTestEm
 internal sealed class SendTestEmailCommandHandler(
     IEmailTemplateReadService templateReadService,
     IEmailRenderer emailRenderer,
-    IEmailSender emailSender)
+    IEmailSender emailSender,
+    IEmailOutboxService emailOutboxService,
+    IUnitOfWork unitOfWork,
+    ILogger<SendTestEmailCommandHandler> logger)
     : ICommandHandler<SendTestEmailCommand, Result>
 {
     public async Task<Result> HandleAsync(SendTestEmailCommand command, CancellationToken cancellationToken)
@@ -52,14 +56,47 @@ internal sealed class SendTestEmailCommandHandler(
             return Result.Failure(rendered.Error);
         }
 
-        await emailSender.SendAsync(
-            command.RecipientEmail,
-            null,
-            $"[TEST] {rendered.Value.Subject}",
-            rendered.Value.HtmlBody,
-            rendered.Value.TextBody,
-            cancellationToken);
+        var testSubject = $"[TEST] {rendered.Value.Subject}";
 
-        return Result.Success();
+        try
+        {
+            await emailSender.SendAsync(
+                command.RecipientEmail,
+                null,
+                testSubject,
+                rendered.Value.HtmlBody,
+                rendered.Value.TextBody,
+                cancellationToken);
+
+            return Result.Success();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            var queuedId = await emailOutboxService.EnqueueFailedAsync(
+                template.Code,
+                command.RecipientEmail,
+                null,
+                testSubject,
+                rendered.Value.HtmlBody,
+                rendered.Value.TextBody,
+                template.ContainsSensitiveContent,
+                ex.Message,
+                cancellationToken);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (logger.IsEnabled(LogLevel.Warning))
+            {
+                logger.LogWarning(
+                    ex,
+                    "Test email delivery failed for template {TemplateId}; saved to email queue as {EmailId}.",
+                    template.Id,
+                    queuedId);
+            }
+
+            return Result.Failure(Error.Failure(
+                "EmailTemplate.TestSendFailedQueued",
+                "Test email delivery failed. The email has been saved to the email queue for retry."));
+        }
     }
 }
