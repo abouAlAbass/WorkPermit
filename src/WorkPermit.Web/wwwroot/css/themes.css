@@ -152,3 +152,412 @@
 .brand-swatch-crimson { background-color: #be123c; }
 .brand-swatch-purple { background-color: #6d28d9; }
 .brand-swatch-slate { background-color: #334155; }
+
+/* Theme 5: Claude (Warm, airy light theme — fixed primary, ignores data-brand-color) */
+[data-bs-theme="claude"],
+[data-bs-theme="claude"][data-brand-color] {
+  color-scheme: light;
+  --wp-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wp-heading-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --bs-body-font-family: var(--wp-font-sans);
+  --bs-body-bg: #faf9f5;
+  --bs-body-bg-rgb: 250, 249, 245;
+  --bs-body-color: #141413;
+  --bs-body-color-rgb: 20, 20, 19;
+  --bs-emphasis-color: #141413;
+  --bs-emphasis-color-rgb: 20, 20, 19;
+  --bs-heading-color: #141413;
+  --bs-secondary-color: #5e5d59;
+  --bs-secondary-color-rgb: 94, 93, 89;
+  --bs-tertiary-color: #5e5d59;
+  --bs-tertiary-color-rgb: 94, 93, 89;
+  --bs-secondary-bg: #ffffff;
+  --bs-secondary-bg-rgb: 255, 255, 255;
+  --bs-tertiary-bg: #f0eee6;
+  --bs-tertiary-bg-rgb: 240, 238, 230;
+  --bs-border-color: #e8e6dc;
+  --bs-border-color-translucent: rgba(20, 20, 19, 0.12);
+
+  /* Fixed primary palette (WCAG AA >= 4.5:1; decorative accent #D97757 never behind white text) */
+  --bs-primary: #a8512f;
+  --bs-primary-rgb: 168, 81, 47;
+  --wp-primary-hover: #8f4325;
+  --wp-primary-contrast: #ffffff;
+  --bs-primary-text-emphasis: #8f4325;
+  --bs-primary-bg-subtle: #f5ece6;
+  --bs-primary-border-subtle: #e5c7b8;
+  --wp-accent: #d97757;
+  --wp-accent-rgb: 217, 119, 87;
+
+  --bs-link-color: #a8512f;
+  --bs-link-color-rgb: 168, 81, 47;
+  --bs-link-hover-color: #8f4325;
+  --bs-link-hover-color-rgb: 143, 67, 37;
+  --bs-focus-ring-color: rgba(217, 119, 87, 0.28);
+  --wp-focus-border-color: #a8512f;
+
+  --wp-sidebar-bg: #f0eee6;
+  --wp-sidebar-color: #141413;
+  --wp-topbar-bg: #faf9f5;
+  --wp-surface-bg: #ffffff;
+  --wp-hover-bg: #f5f3ec;
+
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-sm: 0.5rem;
+  --bs-border-radius-lg: 1rem;
+  --wp-card-radius: 0.75rem;
+  --wp-btn-radius: 0.75rem;
+  --wp-btn-sm-radius: 0.5rem;
+  --wp-badge-radius: 0.5rem;
+
+  --bs-box-shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --bs-box-shadow: 0 2px 8px rgba(20, 20, 19, 0.05);
+  --bs-box-shadow-lg: 0 6px 18px rgba(20, 20, 19, 0.07);
+}
+
+/* Theme 6: SAP (SAP Fiori Horizon inspired, dense & professional — fixed primary, ignores data-brand-color) */
+[data-bs-theme="sap"],
+[data-bs-theme="sap"][data-brand-color] {
+  color-scheme: light;
+  --wp-font-sans: Arial, Helvetica, sans-serif;
+  --wp-heading-font: Arial, Helvetica, sans-serif;
+  --bs-body-font-family: var(--wp-font-sans);
+  --bs-body-font-size: 0.875rem;
+  --bs-body-line-height: 1.45;
+  --bs-body-bg: #f5f6f7;
+  --bs-body-bg-rgb: 245, 246, 247;
+  --bs-body-color: #1d2d3e;
+  --bs-body-color-rgb: 29, 45, 62;
+  --bs-emphasis-color: #1d2d3e;
+  --bs-emphasis-color-rgb: 29, 45, 62;
+  --bs-heading-color: #1d2d3e;
+  --bs-secondary-color: #556b82;
+  --bs-secondary-color-rgb: 85, 107, 130;
+  --bs-tertiary-color: #556b82;
+  --bs-tertiary-color-rgb: 85, 107, 130;
+  --bs-secondary-bg: #ffffff;
+  --bs-secondary-bg-rgb: 255, 255, 255;
+  --bs-tertiary-bg: #eaecef;
+  --bs-tertiary-bg-rgb: 234, 236, 239;
+  --bs-border-color: #d9d9d9;
+  --bs-border-color-translucent: rgba(29, 45, 62, 0.14);
+
+  /* Fixed primary palette (WCAG AA >= 4.5:1) */
+  --bs-primary: #0064d9;
+  --bs-primary-rgb: 0, 100, 217;
+  --wp-primary-hover: #0051b3;
+  --wp-primary-contrast: #ffffff;
+  --bs-primary-text-emphasis: #0051b3;
+  --bs-primary-bg-subtle: #ebf5fe;
+  --bs-primary-border-subtle: #b3d4fc;
+  --wp-accent: #0070f2;
+  --wp-accent-rgb: 0, 112, 242;
+
+  --bs-link-color: #0064d9;
+  --bs-link-color-rgb: 0, 100, 217;
+  --bs-link-hover-color: #0051b3;
+  --bs-link-hover-color-rgb: 0, 81, 179;
+  --bs-focus-ring-color: rgba(0, 112, 242, 0.25);
+  --wp-focus-border-color: #0070f2;
+
+  --wp-sidebar-bg: #ffffff;
+  --wp-sidebar-color: #1d2d3e;
+  --wp-topbar-bg: #ffffff;
+  --wp-surface-bg: #ffffff;
+  --wp-hover-bg: #ebf5fe;
+
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-sm: 0.375rem;
+  --bs-border-radius-lg: 1rem;
+  --wp-card-radius: 1rem;
+  --wp-btn-radius: 0.5rem;
+  --wp-btn-sm-radius: 0.375rem;
+  --wp-badge-radius: 0.375rem;
+
+  --bs-box-shadow-sm: 0 0 2px rgba(29, 45, 62, 0.12), 0 1px 4px rgba(29, 45, 62, 0.06);
+  --bs-box-shadow: 0 0 2px rgba(29, 45, 62, 0.14), 0 4px 12px rgba(29, 45, 62, 0.08);
+  --bs-box-shadow-lg: 0 0 2px rgba(29, 45, 62, 0.16), 0 8px 24px rgba(29, 45, 62, 0.12);
+}
+
+/* Shared component rules for Claude and SAP themes */
+[data-bs-theme="claude"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: var(--wp-heading-font);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+[data-bs-theme="sap"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: var(--wp-heading-font);
+  font-weight: 700;
+}
+
+/* Buttons */
+[data-bs-theme="claude"] .btn,
+[data-bs-theme="sap"] .btn {
+  border-radius: var(--wp-btn-radius);
+  font-weight: 500;
+}
+
+[data-bs-theme="claude"] .btn-sm,
+[data-bs-theme="sap"] .btn-sm {
+  border-radius: var(--wp-btn-sm-radius);
+}
+
+[data-bs-theme="claude"] .btn-outline-secondary,
+[data-bs-theme="sap"] .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--wp-surface-bg);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--wp-hover-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--bs-tertiary-bg);
+  --bs-btn-active-border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="claude"] .btn-secondary,
+[data-bs-theme="sap"] .btn-secondary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--bs-secondary-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--bs-body-color);
+  --bs-btn-hover-border-color: var(--bs-body-color);
+}
+
+[data-bs-theme="claude"] .btn:focus-visible,
+[data-bs-theme="sap"] .btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+/* Links & Breadcrumbs */
+[data-bs-theme="claude"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link),
+[data-bs-theme="sap"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link) {
+  color: var(--bs-link-color);
+}
+
+[data-bs-theme="claude"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):hover,
+[data-bs-theme="sap"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):hover {
+  color: var(--bs-link-hover-color);
+}
+
+[data-bs-theme="claude"] :is(a, button):focus-visible,
+[data-bs-theme="sap"] :is(a, button):focus-visible {
+  outline: 2px solid var(--wp-focus-border-color);
+  outline-offset: 2px;
+}
+
+/* Forms & Focus */
+[data-bs-theme="claude"] .form-control,
+[data-bs-theme="claude"] .form-select,
+[data-bs-theme="sap"] .form-control,
+[data-bs-theme="sap"] .form-select {
+  background-color: var(--wp-surface-bg);
+  color: var(--bs-body-color);
+  border-color: var(--bs-border-color);
+  border-radius: var(--wp-btn-radius);
+}
+
+[data-bs-theme="sap"] .form-control,
+[data-bs-theme="sap"] .form-select {
+  padding: 0.4375rem 0.75rem;
+}
+
+[data-bs-theme="claude"] .form-control::placeholder,
+[data-bs-theme="sap"] .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 0.9;
+}
+
+[data-bs-theme="claude"] .form-control:focus,
+[data-bs-theme="claude"] .form-select:focus,
+[data-bs-theme="claude"] .form-check-input:focus,
+[data-bs-theme="sap"] .form-control:focus,
+[data-bs-theme="sap"] .form-select:focus,
+[data-bs-theme="sap"] .form-check-input:focus {
+  border-color: var(--wp-focus-border-color);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+[data-bs-theme="claude"] .form-check-input,
+[data-bs-theme="sap"] .form-check-input {
+  border-color: var(--bs-secondary-color);
+  background-color: var(--wp-surface-bg);
+}
+
+[data-bs-theme="claude"] .form-check-input:checked,
+[data-bs-theme="sap"] .form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+/* Cards */
+[data-bs-theme="claude"] .card,
+[data-bs-theme="sap"] .card {
+  --bs-card-bg: var(--wp-surface-bg);
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-border-radius: var(--wp-card-radius);
+  --bs-card-inner-border-radius: calc(var(--wp-card-radius) - 1px);
+  --bs-card-cap-color: var(--bs-body-color);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+[data-bs-theme="claude"] .card {
+  --bs-card-cap-bg: #faf9f5;
+}
+
+[data-bs-theme="sap"] .card {
+  --bs-card-cap-bg: #ffffff;
+}
+
+[data-bs-theme="sap"] .card-header,
+[data-bs-theme="sap"] .card-body {
+  padding: 0.875rem 1rem;
+}
+
+/* Tables */
+[data-bs-theme="claude"] .table,
+[data-bs-theme="sap"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-hover-bg: var(--wp-hover-bg);
+  --bs-table-hover-color: var(--bs-body-color);
+  --bs-table-striped-bg: var(--wp-hover-bg);
+  --bs-table-striped-color: var(--bs-body-color);
+}
+
+[data-bs-theme="claude"] .table thead th {
+  background-color: #f5f3ec;
+  color: var(--bs-secondary-color);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-bottom-color: var(--bs-border-color);
+}
+
+[data-bs-theme="claude"] .table tbody td {
+  padding: 0.75rem 1rem;
+}
+
+[data-bs-theme="sap"] .table thead th {
+  background-color: #f5f6f7;
+  color: var(--bs-body-color);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+[data-bs-theme="sap"] .table tbody td {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Menus (Dropdowns, Sidebar, Topbar, Offcanvas) */
+[data-bs-theme="claude"] .dropdown-menu,
+[data-bs-theme="sap"] .dropdown-menu {
+  --bs-dropdown-bg: var(--wp-surface-bg);
+  --bs-dropdown-color: var(--bs-body-color);
+  --bs-dropdown-border-color: var(--bs-border-color);
+  --bs-dropdown-divider-bg: var(--bs-border-color);
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-bg: var(--wp-hover-bg);
+  --bs-dropdown-link-active-color: var(--wp-primary-contrast);
+  --bs-dropdown-link-active-bg: var(--bs-primary);
+  border-radius: var(--wp-btn-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+
+[data-bs-theme="claude"] .wp-sidebar .nav-link {
+  opacity: 1;
+  color: var(--wp-sidebar-color);
+  border-radius: var(--wp-btn-sm-radius);
+}
+
+[data-bs-theme="claude"] .wp-sidebar .nav-link:hover,
+[data-bs-theme="claude"] .wp-sidebar .nav-link.active {
+  background-color: rgba(var(--bs-primary-rgb), 0.12);
+  color: var(--bs-primary-text-emphasis);
+}
+
+[data-bs-theme="sap"] .wp-topbar {
+  box-shadow: 0 1px 3px rgba(29, 45, 62, 0.08);
+}
+
+[data-bs-theme="sap"] .wp-sidebar .nav-link {
+  opacity: 1;
+  color: var(--wp-sidebar-color);
+  border-radius: var(--wp-btn-sm-radius);
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid transparent;
+}
+
+[data-bs-theme="sap"] .wp-sidebar .nav-link:hover {
+  background-color: #f5f6f7;
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="sap"] .wp-sidebar .nav-link.active {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+  border-left-color: var(--wp-accent);
+}
+
+[data-bs-theme="claude"] .offcanvas,
+[data-bs-theme="sap"] .offcanvas {
+  --bs-offcanvas-bg: var(--wp-sidebar-bg);
+  --bs-offcanvas-color: var(--wp-sidebar-color);
+}
+
+/* Badges */
+[data-bs-theme="claude"] .badge:not(.rounded-pill),
+[data-bs-theme="sap"] .badge:not(.rounded-pill) {
+  border-radius: var(--wp-badge-radius);
+}
+
+[data-bs-theme="claude"] .badge.text-bg-primary,
+[data-bs-theme="sap"] .badge.text-bg-primary {
+  background-color: var(--bs-primary) !important;
+  color: var(--wp-primary-contrast) !important;
+}
+
+[data-bs-theme="claude"] .badge.text-bg-secondary,
+[data-bs-theme="sap"] .badge.text-bg-secondary {
+  background-color: var(--bs-secondary-color) !important;
+  color: #ffffff !important;
+}
+
+/* Pagination */
+[data-bs-theme="claude"] .pagination,
+[data-bs-theme="sap"] .pagination {
+  --bs-pagination-color: var(--bs-primary);
+  --bs-pagination-bg: var(--wp-surface-bg);
+  --bs-pagination-border-color: var(--bs-border-color);
+  --bs-pagination-border-radius: var(--wp-btn-sm-radius);
+  --bs-pagination-hover-color: var(--wp-primary-hover);
+  --bs-pagination-hover-bg: var(--wp-hover-bg);
+  --bs-pagination-hover-border-color: var(--bs-border-color);
+  --bs-pagination-focus-color: var(--wp-primary-hover);
+  --bs-pagination-focus-bg: var(--wp-hover-bg);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+  --bs-pagination-active-color: var(--wp-primary-contrast);
+  --bs-pagination-active-bg: var(--bs-primary);
+  --bs-pagination-active-border-color: var(--bs-primary);
+  --bs-pagination-disabled-color: var(--bs-secondary-color);
+  --bs-pagination-disabled-bg: var(--bs-tertiary-bg);
+  --bs-pagination-disabled-border-color: var(--bs-border-color);
+}
+
+/* Login & Auth pages */
+[data-bs-theme="claude"] .wp-auth-wrapper,
+[data-bs-theme="sap"] .wp-auth-wrapper {
+  background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="claude"] .wp-auth-card,
+[data-bs-theme="sap"] .wp-auth-card {
+  border-radius: var(--wp-card-radius);
+  border-top: 3px solid var(--wp-accent);
+  box-shadow: var(--bs-box-shadow);
+}

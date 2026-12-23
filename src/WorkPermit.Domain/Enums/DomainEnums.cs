@@ -36,5 +36,7 @@ public enum ThemeMode
     Light = 1,
     Dark = 2,
     CorporateBlue = 3,
-    EmeraldSlate = 4
+    EmeraldSlate = 4,
+    Claude = 5,
+    Sap = 6
 }

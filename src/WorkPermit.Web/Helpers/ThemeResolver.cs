@@ -48,6 +48,8 @@ internal sealed class ThemeResolver(IDispatcher dispatcher) : IThemeResolver
         ThemeMode.Dark => "dark",
         ThemeMode.CorporateBlue => "corporate-blue",
         ThemeMode.EmeraldSlate => "emerald-slate",
+        ThemeMode.Claude => "claude",
+        ThemeMode.Sap => "sap",
         _ => "light"
     };
 
@@ -60,9 +62,11 @@ internal sealed class ThemeResolver(IDispatcher dispatcher) : IThemeResolver
             "dark" => ThemeMode.Dark,
             "corporate-blue" => ThemeMode.CorporateBlue,
             "emerald-slate" => ThemeMode.EmeraldSlate,
+            "claude" => ThemeMode.Claude,
+            "sap" => ThemeMode.Sap,
             _ => ThemeMode.Light
         };
 
-        return key?.ToLowerInvariant() is "system" or "light" or "dark" or "corporate-blue" or "emerald-slate";
+        return key?.ToLowerInvariant() is "system" or "light" or "dark" or "corporate-blue" or "emerald-slate" or "claude" or "sap";
     }
 }

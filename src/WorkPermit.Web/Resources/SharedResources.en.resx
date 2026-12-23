@@ -34,6 +34,8 @@
   <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
   <data name="Theme_CorporateBlue" xml:space="preserve"><value>Corporate Blue</value></data>
   <data name="Theme_EmeraldSlate" xml:space="preserve"><value>Emerald Slate</value></data>
+  <data name="Theme_Claude" xml:space="preserve"><value>Claude</value></data>
+  <data name="Theme_Sap" xml:space="preserve"><value>SAP</value></data>
   <data name="Auth_LoginTitle" xml:space="preserve"><value>Sign In</value></data>
   <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Sign in to your WorkPermit workspace</value></data>
   <data name="Auth_EmailOrUserName" xml:space="preserve"><value>Email address or username</value></data>

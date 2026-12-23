@@ -2,6 +2,15 @@
   "use strict";
 
   const THEME_COOKIE_NAME = "WorkPermit.Theme";
+  const ALLOWED_THEMES = new Set([
+    "system",
+    "light",
+    "dark",
+    "corporate-blue",
+    "emerald-slate",
+    "claude",
+    "sap"
+  ]);
 
   function resolveEffectiveTheme(mode) {
     if (mode === "system") {
@@ -12,11 +21,23 @@
     return mode;
   }
 
+  function syncThemeMenuState(mode) {
+    document.querySelectorAll("[data-theme-select]").forEach((btn) => {
+      const isActive = btn.getAttribute("data-theme-select") === mode;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+  }
+
   function applyTheme(mode) {
+    if (!ALLOWED_THEMES.has(mode)) {
+      return;
+    }
     const effective = resolveEffectiveTheme(mode);
     document.documentElement.setAttribute("data-bs-theme", effective);
     document.documentElement.setAttribute("data-theme-mode", mode);
     document.cookie = `${THEME_COOKIE_NAME}=${encodeURIComponent(mode)}; path=/; max-age=31536000; SameSite=Lax`;
+    syncThemeMenuState(mode);
   }
 
   function getAntiforgeryToken() {
@@ -40,7 +61,7 @@
     }
 
     const mode = btn.getAttribute("data-theme-select");
-    if (!mode) {
+    if (!mode || !ALLOWED_THEMES.has(mode)) {
       return;
     }
 
@@ -95,6 +116,10 @@
 
   // Auto-show Bootstrap toasts & connect SignalR notifications when authenticated
   document.addEventListener("DOMContentLoaded", () => {
+    const initialMode = document.documentElement.getAttribute("data-theme-mode");
+    if (initialMode && ALLOWED_THEMES.has(initialMode)) {
+      syncThemeMenuState(initialMode);
+    }
     syncPermitSubtypePanels();
     document.querySelectorAll(".toast[data-wp-autohide='true']").forEach((el) => {
       if (window.bootstrap && window.bootstrap.Toast) {
