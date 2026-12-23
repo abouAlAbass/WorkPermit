@@ -89,11 +89,17 @@ app.MapHealthChecks("/health").AllowAnonymous();
 app.MapHub<NotificationHub>("/hubs/notifications");
 app.MapRazorPages();
 
-if (app.Configuration.GetValue("Database:SeedOnStartup", false))
+if (app.Configuration.GetValue("Database:SeedOnStartup", false) ||
+    args.Contains("--seed-only", StringComparer.OrdinalIgnoreCase))
 {
     using var scope = app.Services.CreateScope();
     var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
     await seeder.SeedAsync();
+
+    if (args.Contains("--seed-only", StringComparer.OrdinalIgnoreCase))
+    {
+        return;
+    }
 }
 
 app.Run();

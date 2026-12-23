@@ -26,12 +26,39 @@ public sealed class DatabaseSeeder(
     public const string HseReviewerRoleName = RoleNames.HseReviewer;
     public const string StandardUserRoleName = RoleNames.StandardUser;
 
+    public const string DefaultDepartmentCode = "OPS";
+    public const string DefaultDepartmentName = "Operations";
+
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
         await SeedOrganizationSettingsAsync(cancellationToken);
         await SeedRolesAndPermissionsAsync(cancellationToken);
+        var defaultDepartmentId = await SeedDefaultDepartmentAsync(cancellationToken);
         await SeedEmailTemplatesAsync(cancellationToken);
         await SeedInitialAdminAsync(cancellationToken);
+        await SeedInitialRequestorAsync(defaultDepartmentId, cancellationToken);
+    }
+
+    private async Task<Guid> SeedDefaultDepartmentAsync(CancellationToken cancellationToken)
+    {
+        var existing = await dbContext.Departments
+            .FirstOrDefaultAsync(d => d.Code == DefaultDepartmentCode, cancellationToken);
+
+        if (existing is not null)
+        {
+            return existing.Id;
+        }
+
+        var department = Department.Create(
+            DefaultDepartmentCode,
+            DefaultDepartmentName,
+            "Default operational department for work permits.",
+            parentDepartmentId: null,
+            managerUserId: null);
+
+        dbContext.Departments.Add(department);
+        await dbContext.SaveChangesAsync(cancellationToken);
+        return department.Id;
     }
 
     private async Task SeedOrganizationSettingsAsync(CancellationToken cancellationToken)
@@ -276,7 +303,7 @@ public sealed class DatabaseSeeder(
             DisplayName = $"{seed.FirstName} {seed.LastName}".Trim(),
             IsActive = true,
             AuthenticationSource = AuthenticationSource.Local,
-            MustChangePassword = true,
+            MustChangePassword = seed.MustChangePassword,
             CreatedAtUtc = dateTimeProvider.UtcNow
         };
 
@@ -293,5 +320,66 @@ public sealed class DatabaseSeeder(
         }
 
         await userManager.AddToRoleAsync(adminUser, AdministratorRoleName);
+    }
+
+    private async Task SeedInitialRequestorAsync(Guid defaultDepartmentId, CancellationToken cancellationToken)
+    {
+        var seed = authOptions.Value.SeedRequestor;
+        if (!seed.Enabled || string.IsNullOrWhiteSpace(seed.Email) || string.IsNullOrWhiteSpace(seed.Password))
+        {
+            return;
+        }
+
+        var existing = await userManager.FindByEmailAsync(seed.Email);
+        if (existing is not null)
+        {
+            return;
+        }
+
+        var targetDepartmentId = defaultDepartmentId;
+        if (!string.IsNullOrWhiteSpace(seed.DepartmentCode))
+        {
+            var normalizedCode = seed.DepartmentCode.Trim().ToUpperInvariant();
+            var matched = await dbContext.Departments
+                .AsNoTracking()
+                .Where(d => d.Code == normalizedCode)
+                .Select(d => (Guid?)d.Id)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (matched.HasValue)
+            {
+                targetDepartmentId = matched.Value;
+            }
+        }
+
+        var requestorUser = new ApplicationUser
+        {
+            UserName = seed.Email,
+            Email = seed.Email,
+            EmailConfirmed = true,
+            FirstName = seed.FirstName,
+            LastName = seed.LastName,
+            DisplayName = $"{seed.FirstName} {seed.LastName}".Trim(),
+            IsActive = true,
+            AuthenticationSource = AuthenticationSource.Local,
+            DepartmentId = targetDepartmentId,
+            MustChangePassword = seed.MustChangePassword,
+            CreatedAtUtc = dateTimeProvider.UtcNow
+        };
+
+        var createResult = await userManager.CreateAsync(requestorUser, seed.Password);
+        if (!createResult.Succeeded)
+        {
+            if (logger.IsEnabled(LogLevel.Error))
+            {
+                logger.LogError(
+                    "Failed to create initial requestor user: {Errors}",
+                    string.Join(", ", createResult.Errors.Select(e => e.Description)));
+            }
+            return;
+        }
+
+        var roleName = string.IsNullOrWhiteSpace(seed.RoleName) ? RequestorRoleName : seed.RoleName;
+        await userManager.AddToRoleAsync(requestorUser, roleName);
     }
 }

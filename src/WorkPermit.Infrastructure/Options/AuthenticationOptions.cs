@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using WorkPermit.Domain.Enums;
+using WorkPermit.Domain.Security;
 
 namespace WorkPermit.Infrastructure.Options;
 
@@ -27,6 +28,8 @@ public sealed class AuthenticationOptions
     public bool PasswordRequireNonAlphanumeric { get; set; } = true;
 
     public SeedAdminOptions SeedAdmin { get; set; } = new();
+
+    public SeedUserOptions SeedRequestor { get; set; } = new();
 }
 
 public sealed class SeedAdminOptions
@@ -41,4 +44,26 @@ public sealed class SeedAdminOptions
     public string FirstName { get; set; } = "System";
 
     public string LastName { get; set; } = "Administrator";
+
+    public bool MustChangePassword { get; set; } = true;
+}
+
+public sealed class SeedUserOptions
+{
+    public bool Enabled { get; set; } = true;
+
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    public string Password { get; set; } = string.Empty;
+
+    public string FirstName { get; set; } = "Standard";
+
+    public string LastName { get; set; } = "Requestor";
+
+    public string RoleName { get; set; } = RoleNames.Requestor;
+
+    public string DepartmentCode { get; set; } = "OPS";
+
+    public bool MustChangePassword { get; set; } = true;
 }
