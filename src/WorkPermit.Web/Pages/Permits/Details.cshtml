@@ -1,0 +1,223 @@
+@page "{id:guid}"
+@model WorkPermit.Web.Pages.Permits.DetailsModel
+@{
+    ViewData["Title"] = Model.Permit?.PermitNumber ?? L["Ptw_Details"].Value;
+    ViewData["Breadcrumb"] = Model.Permit?.PermitNumber ?? L["Ptw_Details"].Value;
+}
+
+@if (Model.Permit is not null)
+{
+  var p = Model.Permit;
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2">
+        <h1 class="h3 mb-0">@p.PermitNumber</h1>
+        <span class="badge text-bg-info">@p.PermitType</span>
+        <span class="badge text-bg-secondary">@p.Status</span>
+      </div>
+      <div class="text-muted mt-1">@p.Title</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      @if (p.Status is PermitStatus.Draft or PermitStatus.Rejected && CurrentUser.HasPermission(Permissions.PermitsSubmit))
+      {
+        <form method="post" asp-page-handler="Submit" asp-route-id="@p.Id">
+          <input type="hidden" name="concurrencyStamp" value="@p.ConcurrencyStamp" />
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="bi bi-send-check me-1"></i>@L["Ptw_SubmitNow"]
+          </button>
+        </form>
+      }
+      @if (p.Status == PermitStatus.Submitted && CurrentUser.HasPermission(Permissions.PermitsApprove))
+      {
+        <form method="post" asp-page-handler="Approve" asp-route-id="@p.Id">
+          <input type="hidden" name="concurrencyStamp" value="@p.ConcurrencyStamp" />
+          <button type="submit" class="btn btn-success btn-sm">
+            <i class="bi bi-check-lg me-1"></i>@L["Ptw_Approve"]
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+
+  @if (p.Status == PermitStatus.Submitted && CurrentUser.HasPermission(Permissions.PermitsApprove))
+  {
+    <form method="post" asp-page-handler="Reject" asp-route-id="@p.Id" class="card border-danger mb-4">
+      <div class="card-body">
+        <input type="hidden" name="concurrencyStamp" value="@p.ConcurrencyStamp" />
+        <div class="row g-2 align-items-end">
+          <div class="col-md-9">
+            <label for="rejectReason" class="form-label small text-danger">@L["Ptw_RejectionReason"]</label>
+            <input id="rejectReason" name="reason" class="form-control form-control-sm" required />
+          </div>
+          <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-x-circle me-1"></i>@L["Ptw_Reject"]
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  }
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-transparent"><h2 class="h6 mb-0">@L["Ptw_GeneralInformation"]</h2></div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">@L["Ptw_Department"]</dt>
+            <dd class="col-sm-8">@p.DepartmentCode - @p.DepartmentName</dd>
+            <dt class="col-sm-4">@L["Ptw_Requestor"]</dt>
+            <dd class="col-sm-8">@p.RequestorName</dd>
+            <dt class="col-sm-4">@L["Ptw_Location"]</dt>
+            <dd class="col-sm-8">@(p.Location ?? "-")</dd>
+            <dt class="col-sm-4">@L["Ptw_AtexZone"]</dt>
+            <dd class="col-sm-8">@p.AtexZone</dd>
+            <dt class="col-sm-4">@L["Ptw_PlannedWindow"]</dt>
+            <dd class="col-sm-8">@p.PlannedStartUtc.ToString("yyyy-MM-dd HH:mm") UTC &rarr; @p.PlannedEndUtc.ToString("yyyy-MM-dd HH:mm") UTC</dd>
+            <dt class="col-sm-4">@L["Ptw_WorkDescription"]</dt>
+            <dd class="col-sm-8">@(p.WorkDescription ?? "-")</dd>
+            @if (!string.IsNullOrWhiteSpace(p.RejectionReason))
+            {
+              <dt class="col-sm-4 text-danger">@L["Ptw_RejectionReason"]</dt>
+              <dd class="col-sm-8 text-danger">@p.RejectionReason</dd>
+            }
+          </dl>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-transparent"><h2 class="h6 mb-0">@L["Ptw_TechnicalControls"]</h2></div>
+        <div class="card-body">
+          @if (p.HotWork is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_IgnitionSource"]</dt><dd class="col-sm-7">@(p.HotWork.IgnitionSource ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_LelReadingPct"]</dt><dd class="col-sm-7">@(p.HotWork.LelReadingPct?.ToString("0.00") ?? "-") %</dd>
+              <dt class="col-sm-5">@L["Ptw_FireWatchUser"]</dt><dd class="col-sm-7">@(p.HotWork.FireWatchUserName ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_PerimeterRadiusMeters"]</dt><dd class="col-sm-7">@(p.HotWork.PerimeterRadiusMeters?.ToString("0.00") ?? "-") m</dd>
+            </dl>
+          }
+          else if (p.ColdWork is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_WorkCategory"]</dt><dd class="col-sm-7">@(p.ColdWork.WorkCategory ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_HasResidualHydrocarbons"]</dt><dd class="col-sm-7">@p.ColdWork.HasResidualHydrocarbons</dd>
+              <dt class="col-sm-5">@L["Ptw_ToolingSummary"]</dt><dd class="col-sm-7">@(p.ColdWork.ToolingSummary ?? "-")</dd>
+            </dl>
+          }
+          else if (p.ConfinedSpace is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_EquipmentTag"]</dt><dd class="col-sm-7">@(p.ConfinedSpace.EquipmentTag ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_OxygenPct"]</dt><dd class="col-sm-7">@(p.ConfinedSpace.OxygenPct?.ToString("0.00") ?? "-") %</dd>
+              <dt class="col-sm-5">@L["Ptw_H2sPpm"]</dt><dd class="col-sm-7">@(p.ConfinedSpace.H2sPpm?.ToString("0.00") ?? "-") ppm</dd>
+              <dt class="col-sm-5">@L["Ptw_StandbyAttendant"]</dt><dd class="col-sm-7">@(p.ConfinedSpace.StandbyAttendantUserName ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_RescuePlanRef"]</dt><dd class="col-sm-7">@(p.ConfinedSpace.RescuePlanRef ?? "-")</dd>
+            </dl>
+          }
+          else if (p.Excavation is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_MaxDepthMeters"]</dt><dd class="col-sm-7">@(p.Excavation.MaxDepthMeters?.ToString("0.00") ?? "-") m</dd>
+              <dt class="col-sm-5">@L["Ptw_UtilityPlansVerified"]</dt><dd class="col-sm-7">@p.Excavation.UtilityPlansVerified</dd>
+              <dt class="col-sm-5">@L["Ptw_ShoringMethod"]</dt><dd class="col-sm-7">@(p.Excavation.ShoringMethod ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_GasTestRequired"]</dt><dd class="col-sm-7">@p.Excavation.GasTestRequired</dd>
+            </dl>
+          }
+          else if (p.ElectricalLoto is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_VoltageLevel"]</dt><dd class="col-sm-7">@(p.ElectricalLoto.VoltageLevel ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_LotoTagCode"]</dt><dd class="col-sm-7">@(p.ElectricalLoto.LotoTagCode ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_VoltageAbsenceVerified"]</dt><dd class="col-sm-7">@p.ElectricalLoto.VoltageAbsenceVerified</dd>
+              <dt class="col-sm-5">@L["Ptw_QualificationCode"]</dt><dd class="col-sm-7">@(p.ElectricalLoto.QualificationCode ?? "-")</dd>
+            </dl>
+          }
+          else if (p.Radiography is not null)
+          {
+            <dl class="row mb-0">
+              <dt class="col-sm-5">@L["Ptw_SourceType"]</dt><dd class="col-sm-7">@(p.Radiography.SourceType ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_ExclusionRadiusMeters"]</dt><dd class="col-sm-7">@(p.Radiography.ExclusionRadiusMeters?.ToString("0.00") ?? "-") m</dd>
+              <dt class="col-sm-5">@L["Ptw_OffShiftWindow"]</dt><dd class="col-sm-7">@(p.Radiography.OffShiftWindow ?? "-")</dd>
+              <dt class="col-sm-5">@L["Ptw_RadiationOfficer"]</dt><dd class="col-sm-7">@(p.Radiography.RadiationOfficerUserName ?? "-")</dd>
+            </dl>
+          }
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-transparent"><h2 class="h6 mb-0">@L["Ptw_AuditTrail"]</h2></div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>@L["Ptw_AuditDate"]</th>
+                <th>@L["Ptw_AuditActor"]</th>
+                <th>@L["Ptw_AuditAction"]</th>
+                <th>@L["Ptw_AuditComment"]</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var log in p.AuditLogs)
+              {
+                <tr>
+                  <td class="small">@log.OccurredAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                  <td>@(log.ActorUserName ?? "-")</td>
+                  <td><span class="badge text-bg-light border text-dark">@log.Action</span></td>
+                  <td class="small">@(log.Comment ?? "-")</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-transparent"><h2 class="h6 mb-0">@L["Ptw_Certificates"]</h2></div>
+        <div class="card-body">
+          @if (p.Certificates.Count == 0)
+          {
+            <p class="text-muted small mb-3">@L["Common_EmptyState"]</p>
+          }
+          else
+          {
+            <ul class="list-group list-group-flush mb-3">
+              @foreach (var cert in p.Certificates)
+              {
+                <li class="list-group-item px-0">
+                  <div class="fw-semibold small">@cert.CertificateType</div>
+                  <div class="text-muted small">@cert.CertificateNumber</div>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (CurrentUser.HasPermission(Permissions.PermitsManageCertificates))
+          {
+            <form method="post" asp-page-handler="AddCertificate" asp-route-id="@p.Id">
+              <input type="hidden" name="concurrencyStamp" value="@p.ConcurrencyStamp" />
+              <div class="mb-2">
+                <label asp-for="NewCertificate.CertificateType" class="form-label small">@L["Ptw_CertificateType"]</label>
+                <select asp-for="NewCertificate.CertificateType" asp-items="Html.GetEnumSelectList<PermitCertificateType>()" class="form-select form-select-sm"></select>
+              </div>
+              <div class="mb-2">
+                <label asp-for="NewCertificate.CertificateNumber" class="form-label small">@L["Ptw_CertificateNumber"]</label>
+                <input asp-for="NewCertificate.CertificateNumber" class="form-control form-control-sm" required />
+              </div>
+              <div class="mb-2">
+                <label asp-for="NewCertificate.Notes" class="form-label small">@L["Ptw_CertificateNotes"]</label>
+                <input asp-for="NewCertificate.Notes" class="form-control form-control-sm" />
+              </div>
+              <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                <i class="bi bi-paperclip me-1"></i>@L["Ptw_AddCertificate"]
+              </button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

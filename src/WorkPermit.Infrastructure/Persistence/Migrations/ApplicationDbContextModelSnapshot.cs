@@ -446,6 +446,275 @@ namespace WorkPermit.Infrastructure.Persistence.Migrations
                     b.ToTable("OrganizationSettings", (string)null);
                 });
 
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitAuditLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("action");
+
+                    b.Property<Guid?>("ActorUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("actor_user_id");
+
+                    b.Property<string>("ActorUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("actor_user_name");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("comment");
+
+                    b.Property<string>("FromStatus")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("from_status");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("occurred_at_utc");
+
+                    b.Property<Guid>("PermitId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("permit_id");
+
+                    b.Property<string>("ToStatus")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("to_status");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermitId", "OccurredAtUtc")
+                        .HasDatabaseName("ix_permit_audit_logs_permit_occurred");
+
+                    b.ToTable("permit_audit_logs", (string)null);
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitCertificate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CertificateNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("certificate_number");
+
+                    b.Property<string>("CertificateType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("certificate_type");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expires_at_utc");
+
+                    b.Property<bool>("IsVerified")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_verified");
+
+                    b.Property<DateTime>("IssuedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("issued_at_utc");
+
+                    b.Property<Guid?>("IssuerUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("issuer_user_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<Guid>("PermitId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("permit_id");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermitId", "CertificateType")
+                        .HasDatabaseName("ix_permit_certificates_permit_type");
+
+                    b.ToTable("permit_certificates", (string)null);
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime?>("ApprovedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("approved_at_utc");
+
+                    b.Property<Guid?>("ApprovedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("approved_by_user_id");
+
+                    b.Property<string>("AtexZone")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("atex_zone");
+
+                    b.Property<DateTime?>("ClosedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("closed_at_utc");
+
+                    b.Property<Guid?>("ClosedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("closed_by_user_id");
+
+                    b.Property<Guid>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("concurrency_stamp");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTime?>("DeletedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at_utc");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("deleted_by_user_id");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("department_id");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("location");
+
+                    b.Property<string>("PermitNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("permit_number");
+
+                    b.Property<string>("PermitType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("permit_type");
+
+                    b.Property<DateTime>("PlannedEndUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("planned_end_utc");
+
+                    b.Property<DateTime>("PlannedStartUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("planned_start_utc");
+
+                    b.Property<DateTime?>("RejectedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("rejected_at_utc");
+
+                    b.Property<Guid?>("RejectedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("rejected_by_user_id");
+
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("rejection_reason");
+
+                    b.Property<Guid>("RequestorId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("requestor_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTime?>("SubmittedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("submitted_at_utc");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by_user_id");
+
+                    b.Property<string>("WorkDescription")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)")
+                        .HasColumnName("work_description");
+
+                    b.Property<byte[]>("row_version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion")
+                        .HasColumnName("row_version");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermitNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_permits_permit_number");
+
+                    b.HasIndex("RequestorId");
+
+                    b.HasIndex("DepartmentId", "Status", "PlannedStartUtc")
+                        .HasDatabaseName("ix_permits_department_status_planned_start");
+
+                    b.ToTable("permits", (string)null);
+
+                    b.UseTptMappingStrategy();
+                });
+
             modelBuilder.Entity("WorkPermit.Infrastructure.Identity.ApplicationRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -610,6 +879,191 @@ namespace WorkPermit.Infrastructure.Persistence.Migrations
                     b.ToTable("RolePermissions", (string)null);
                 });
 
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ColdWorkPermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<bool>("HasResidualHydrocarbons")
+                        .HasColumnType("bit")
+                        .HasColumnName("has_residual_hydrocarbons");
+
+                    b.Property<string>("ToolingSummary")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("tooling_summary");
+
+                    b.Property<string>("WorkCategory")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)")
+                        .HasColumnName("work_category");
+
+                    b.ToTable("permit_cold_work", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ConfinedSpacePermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<string>("EquipmentTag")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("equipment_tag");
+
+                    b.Property<decimal?>("H2sPpm")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)")
+                        .HasColumnName("h2s_ppm");
+
+                    b.Property<decimal?>("OxygenPct")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)")
+                        .HasColumnName("oxygen_pct");
+
+                    b.Property<string>("RescuePlanRef")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("rescue_plan_ref");
+
+                    b.Property<Guid?>("StandbyAttendantUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("standby_attendant_user_id");
+
+                    b.HasIndex("StandbyAttendantUserId");
+
+                    b.ToTable("permit_confined_space", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ElectricalLotoPermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<string>("LotoTagCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("loto_tag_code");
+
+                    b.Property<string>("QualificationCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("qualification_code");
+
+                    b.Property<bool>("VoltageAbsenceVerified")
+                        .HasColumnType("bit")
+                        .HasColumnName("voltage_absence_verified");
+
+                    b.Property<string>("VoltageLevel")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("voltage_level");
+
+                    b.ToTable("permit_electrical_loto", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ExcavationPermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<bool>("GasTestRequired")
+                        .HasColumnType("bit")
+                        .HasColumnName("gas_test_required");
+
+                    b.Property<decimal?>("MaxDepthMeters")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)")
+                        .HasColumnName("max_depth_meters");
+
+                    b.Property<string>("ShoringMethod")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("shoring_method");
+
+                    b.Property<bool>("UtilityPlansVerified")
+                        .HasColumnType("bit")
+                        .HasColumnName("utility_plans_verified");
+
+                    b.ToTable("permit_excavation", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.HotWorkPermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<Guid?>("FireWatchUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("fire_watch_user_id");
+
+                    b.Property<string>("IgnitionSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("ignition_source");
+
+                    b.Property<decimal?>("LelReadingPct")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)")
+                        .HasColumnName("lel_reading_pct");
+
+                    b.Property<decimal?>("PerimeterRadiusMeters")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)")
+                        .HasColumnName("perimeter_radius_meters");
+
+                    b.HasIndex("FireWatchUserId");
+
+                    b.ToTable("permit_hot_work", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.RadiographyPermit", b =>
+                {
+                    b.HasBaseType("WorkPermit.Domain.Entities.PermitRequest");
+
+                    b.Property<decimal?>("ExclusionRadiusMeters")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)")
+                        .HasColumnName("exclusion_radius_meters");
+
+                    b.Property<string>("OffShiftWindow")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)")
+                        .HasColumnName("off_shift_window");
+
+                    b.Property<Guid?>("RadiationOfficerUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("radiation_officer_user_id");
+
+                    b.Property<string>("SourceType")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)")
+                        .HasColumnName("source_type");
+
+                    b.HasIndex("RadiationOfficerUserId");
+
+                    b.ToTable("permit_radiography", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("permit_id");
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("WorkPermit.Infrastructure.Identity.ApplicationRole", null)
@@ -676,6 +1130,39 @@ namespace WorkPermit.Infrastructure.Persistence.Migrations
                     b.Navigation("ParentDepartment");
                 });
 
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitAuditLog", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithMany("AuditLogs")
+                        .HasForeignKey("PermitId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitCertificate", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithMany("Certificates")
+                        .HasForeignKey("PermitId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitRequest", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.Department", null)
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WorkPermit.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("RequestorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("WorkPermit.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.HasOne("WorkPermit.Domain.Entities.Department", null)
@@ -693,6 +1180,82 @@ namespace WorkPermit.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ColdWorkPermit", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.ColdWorkPermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ConfinedSpacePermit", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.ConfinedSpacePermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WorkPermit.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("StandbyAttendantUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ElectricalLotoPermit", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.ElectricalLotoPermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.ExcavationPermit", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.ExcavationPermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.HotWorkPermit", b =>
+                {
+                    b.HasOne("WorkPermit.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("FireWatchUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.HotWorkPermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.RadiographyPermit", b =>
+                {
+                    b.HasOne("WorkPermit.Domain.Entities.PermitRequest", null)
+                        .WithOne()
+                        .HasForeignKey("WorkPermit.Domain.Entities.RadiographyPermit", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WorkPermit.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("RadiationOfficerUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("WorkPermit.Domain.Entities.PermitRequest", b =>
+                {
+                    b.Navigation("AuditLogs");
+
+                    b.Navigation("Certificates");
                 });
 
             modelBuilder.Entity("WorkPermit.Infrastructure.Identity.ApplicationRole", b =>

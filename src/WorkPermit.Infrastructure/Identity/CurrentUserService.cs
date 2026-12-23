@@ -17,6 +17,15 @@ internal sealed class CurrentUserService(IHttpContextAccessor httpContextAccesso
 
     public string? UserName => httpContextAccessor.HttpContext?.User?.Identity?.Name;
 
+    public Guid? DepartmentId
+    {
+        get
+        {
+            var value = httpContextAccessor.HttpContext?.User?.FindFirstValue(WorkPermitClaims.DepartmentId);
+            return Guid.TryParse(value, out var id) ? id : null;
+        }
+    }
+
     public bool IsAuthenticated => httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated == true;
 
     public IReadOnlyCollection<string> Permissions
@@ -36,6 +45,23 @@ internal sealed class CurrentUserService(IHttpContextAccessor httpContextAccesso
         }
     }
 
+    public IReadOnlyCollection<string> Roles
+    {
+        get
+        {
+            var principal = httpContextAccessor.HttpContext?.User;
+            if (principal is null)
+            {
+                return [];
+            }
+
+            return principal.FindAll(ClaimTypes.Role)
+                .Select(c => c.Value)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+        }
+    }
+
     public bool HasPermission(string permission)
     {
         if (!IsAuthenticated)
@@ -44,5 +70,15 @@ internal sealed class CurrentUserService(IHttpContextAccessor httpContextAccesso
         }
 
         return httpContextAccessor.HttpContext?.User?.HasClaim(WorkPermitClaims.Permission, permission) == true;
+    }
+
+    public bool IsInRole(string role)
+    {
+        if (!IsAuthenticated)
+        {
+            return false;
+        }
+
+        return httpContextAccessor.HttpContext?.User?.IsInRole(role) == true;
     }
 }

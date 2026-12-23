@@ -33,6 +33,11 @@ public static class DependencyInjection
     {
         services.AddMemoryCache();
 
+        services.AddOptions<DatabaseOptions>()
+            .Bind(configuration.GetSection(DatabaseOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
         services.AddOptions<LoggingOptions>()
             .Bind(configuration.GetSection(LoggingOptions.SectionName))
             .ValidateDataAnnotations()
@@ -59,20 +64,56 @@ public static class DependencyInjection
         services.AddScoped<AuditableEntityInterceptor>();
         services.AddScoped<AuditLogInterceptor>();
 
+        var databaseOptions = new DatabaseOptions();
+        configuration.GetSection(DatabaseOptions.SectionName).Bind(databaseOptions);
+
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
 
-        services.AddDbContext<ApplicationDbContext>((sp, options) =>
+        var isPostgreSql = string.Equals(
+            databaseOptions.Provider,
+            DatabaseProviders.PostgreSql,
+            StringComparison.OrdinalIgnoreCase);
+
+        if (isPostgreSql)
         {
-            options.UseSqlServer(connectionString, sql =>
+            services.AddDbContext<PostgreSqlApplicationDbContext>((sp, options) =>
             {
-                sql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
-                sql.EnableRetryOnFailure(maxRetryCount: 3);
+                options.UseNpgsql(connectionString, npgsql =>
+                {
+                    npgsql.MigrationsAssembly(typeof(PostgreSqlApplicationDbContext).Assembly.FullName);
+                    npgsql.EnableRetryOnFailure(maxRetryCount: 3);
+                });
+                options.AddInterceptors(
+                    sp.GetRequiredService<AuditableEntityInterceptor>(),
+                    sp.GetRequiredService<AuditLogInterceptor>());
             });
-            options.AddInterceptors(
-                sp.GetRequiredService<AuditableEntityInterceptor>(),
-                sp.GetRequiredService<AuditLogInterceptor>());
-        });
+
+            services.AddScoped<ApplicationDbContext>(sp =>
+                sp.GetRequiredService<PostgreSqlApplicationDbContext>());
+        }
+        else if (string.Equals(
+                     databaseOptions.Provider,
+                     DatabaseProviders.SqlServer,
+                     StringComparison.OrdinalIgnoreCase))
+        {
+            services.AddDbContext<ApplicationDbContext>((sp, options) =>
+            {
+                options.UseSqlServer(connectionString, sql =>
+                {
+                    sql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
+                    sql.EnableRetryOnFailure(maxRetryCount: 3);
+                });
+                options.AddInterceptors(
+                    sp.GetRequiredService<AuditableEntityInterceptor>(),
+                    sp.GetRequiredService<AuditLogInterceptor>());
+            });
+        }
+        else
+        {
+            throw new InvalidOperationException(
+                $"Unsupported database provider '{databaseOptions.Provider}'. Supported values: '{DatabaseProviders.SqlServer}', '{DatabaseProviders.PostgreSql}'.");
+        }
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
 
@@ -154,10 +195,19 @@ public static class DependencyInjection
         services.AddScoped<INotificationWriteService, NotificationService>();
         services.AddScoped<IAuditLogReadService, AuditLogReadService>();
         services.AddScoped<IDashboardReadService, DashboardReadService>();
+        services.AddScoped<IPermitReadService, PermitService>();
+        services.AddScoped<IPermitWriteService, PermitService>();
         services.AddSingleton<ILogReader, FileJsonLogReader>();
         services.AddSingleton<IEmailRenderer, FluidEmailRenderer>();
         services.AddScoped<IEmailSender, MailKitEmailSender>();
-        services.AddScoped<IEmailQueueLock, SqlServerEmailQueueLock>();
+        if (isPostgreSql)
+        {
+            services.AddScoped<IEmailQueueLock, PostgreSqlEmailQueueLock>();
+        }
+        else
+        {
+            services.AddScoped<IEmailQueueLock, SqlServerEmailQueueLock>();
+        }
         services.AddScoped<IEmailOutboxService, EmailOutboxService>();
         services.AddScoped<IEmailTemplateReadService, EmailTemplateService>();
         services.AddScoped<IEmailTemplateWriteService, EmailTemplateService>();

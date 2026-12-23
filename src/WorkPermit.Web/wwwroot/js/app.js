@@ -69,8 +69,33 @@
     });
   }
 
+  // Toggle PTW subtype panels without inline scripts or styles (strict CSP)
+  function syncPermitSubtypePanels() {
+    const selector = document.querySelector("[data-permit-type-selector]");
+    if (!selector) {
+      return;
+    }
+
+    const selectedValue = selector.value;
+    document.querySelectorAll("[data-permit-subtype-panel]").forEach((panel) => {
+      const targetType = panel.getAttribute("data-permit-subtype-panel");
+      if (targetType === selectedValue) {
+        panel.classList.remove("d-none");
+      } else {
+        panel.classList.add("d-none");
+      }
+    });
+  }
+
+  document.addEventListener("change", (event) => {
+    if (event.target && event.target.matches("[data-permit-type-selector]")) {
+      syncPermitSubtypePanels();
+    }
+  });
+
   // Auto-show Bootstrap toasts & connect SignalR notifications when authenticated
   document.addEventListener("DOMContentLoaded", () => {
+    syncPermitSubtypePanels();
     document.querySelectorAll(".toast[data-wp-autohide='true']").forEach((el) => {
       if (window.bootstrap && window.bootstrap.Toast) {
         new window.bootstrap.Toast(el).show();

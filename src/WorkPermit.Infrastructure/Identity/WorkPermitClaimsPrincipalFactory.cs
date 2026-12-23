@@ -9,6 +9,7 @@ namespace WorkPermit.Infrastructure.Identity;
 public static class WorkPermitClaims
 {
     public const string Permission = "workpermit.permission";
+    public const string DepartmentId = "workpermit.department_id";
     public const string MustChangePassword = "workpermit.must_change_password";
     public const string PreferredTheme = "workpermit.preferred_theme";
     public const string DisplayName = "workpermit.display_name";
@@ -33,6 +34,11 @@ internal sealed class WorkPermitClaimsPrincipalFactory(
         if (user.PreferredTheme.HasValue)
         {
             identity.AddClaim(new Claim(WorkPermitClaims.PreferredTheme, user.PreferredTheme.Value.ToString()));
+        }
+
+        if (user.DepartmentId.HasValue)
+        {
+            identity.AddClaim(new Claim(WorkPermitClaims.DepartmentId, user.DepartmentId.Value.ToString()));
         }
 
         var roleNames = await UserManager.GetRolesAsync(user);

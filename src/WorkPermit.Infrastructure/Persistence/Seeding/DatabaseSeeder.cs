@@ -19,8 +19,12 @@ public sealed class DatabaseSeeder(
     IDateTimeProvider dateTimeProvider,
     ILogger<DatabaseSeeder> logger)
 {
-    public const string AdministratorRoleName = "Administrator";
-    public const string StandardUserRoleName = "User";
+    public const string AdministratorRoleName = RoleNames.Administrator;
+    public const string RequestorRoleName = RoleNames.Requestor;
+    public const string IssuerRoleName = RoleNames.Issuer;
+    public const string AreaAuthorityRoleName = RoleNames.AreaAuthority;
+    public const string HseReviewerRoleName = RoleNames.HseReviewer;
+    public const string StandardUserRoleName = RoleNames.StandardUser;
 
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
@@ -46,7 +50,27 @@ public sealed class DatabaseSeeder(
     {
         var adminRole = await EnsureRoleAsync(
             AdministratorRoleName,
-            "Full system administration role.",
+            "Full system administration and PTW governance role.",
+            isSystemRole: true);
+
+        var requestorRole = await EnsureRoleAsync(
+            RequestorRoleName,
+            "Operational permit requestor scoped to assigned department.",
+            isSystemRole: true);
+
+        var issuerRole = await EnsureRoleAsync(
+            IssuerRoleName,
+            "Permit issuer authorized to review, approve, and close department permits.",
+            isSystemRole: true);
+
+        var areaAuthorityRole = await EnsureRoleAsync(
+            AreaAuthorityRoleName,
+            "Area authority validating operational conditions and work permits.",
+            isSystemRole: true);
+
+        var hseReviewerRole = await EnsureRoleAsync(
+            HseReviewerRoleName,
+            "HSE reviewer with cross-department visibility and safety validation.",
             isSystemRole: true);
 
         await EnsureRoleAsync(
@@ -54,13 +78,72 @@ public sealed class DatabaseSeeder(
             "Standard authenticated user role.",
             isSystemRole: true);
 
+        await EnsureRolePermissionsAsync(
+            adminRole.Id,
+            Permissions.All.Select(p => p.Code).ToArray(),
+            cancellationToken);
+
+        await EnsureRolePermissionsAsync(
+            requestorRole.Id,
+            [
+                Permissions.DashboardRead,
+                Permissions.DashboardRequestor,
+                Permissions.PermitsRead,
+                Permissions.PermitsCreate,
+                Permissions.PermitsUpdate,
+                Permissions.PermitsSubmit,
+                Permissions.PermitsManageCertificates
+            ],
+            cancellationToken);
+
+        await EnsureRolePermissionsAsync(
+            issuerRole.Id,
+            [
+                Permissions.DashboardRead,
+                Permissions.DashboardAdmin,
+                Permissions.PermitsRead,
+                Permissions.PermitsApprove,
+                Permissions.PermitsClose,
+                Permissions.PermitsManageCertificates
+            ],
+            cancellationToken);
+
+        await EnsureRolePermissionsAsync(
+            areaAuthorityRole.Id,
+            [
+                Permissions.DashboardRead,
+                Permissions.DashboardAdmin,
+                Permissions.PermitsRead,
+                Permissions.PermitsApprove,
+                Permissions.PermitsManageCertificates
+            ],
+            cancellationToken);
+
+        await EnsureRolePermissionsAsync(
+            hseReviewerRole.Id,
+            [
+                Permissions.DashboardRead,
+                Permissions.DashboardAdmin,
+                Permissions.PermitsRead,
+                Permissions.PermitsReadAllDepartments,
+                Permissions.PermitsApprove,
+                Permissions.PermitsManageCertificates,
+                Permissions.AuditLogsRead
+            ],
+            cancellationToken);
+    }
+
+    private async Task EnsureRolePermissionsAsync(
+        Guid roleId,
+        IReadOnlyCollection<string> requiredPermissions,
+        CancellationToken cancellationToken)
+    {
         var existingPermissions = await dbContext.RolePermissions
-            .Where(rp => rp.RoleId == adminRole.Id)
+            .Where(rp => rp.RoleId == roleId)
             .Select(rp => rp.PermissionCode)
             .ToHashSetAsync(StringComparer.Ordinal, cancellationToken);
 
-        var missingPermissions = Permissions.All
-            .Select(p => p.Code)
+        var missingPermissions = requiredPermissions
             .Where(code => !existingPermissions.Contains(code))
             .ToArray();
 
@@ -70,7 +153,7 @@ public sealed class DatabaseSeeder(
             {
                 dbContext.RolePermissions.Add(new RolePermission
                 {
-                    RoleId = adminRole.Id,
+                    RoleId = roleId,
                     PermissionCode = code
                 });
             }

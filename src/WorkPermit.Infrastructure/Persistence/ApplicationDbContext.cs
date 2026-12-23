@@ -8,9 +8,17 @@ using WorkPermit.Infrastructure.Identity;
 
 namespace WorkPermit.Infrastructure.Persistence;
 
-public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-    : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>(options), IUnitOfWork
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>, IUnitOfWork
 {
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
+
+    protected ApplicationDbContext(DbContextOptions options)
+        : base(options)
+    {
+    }
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
 
     public DbSet<Department> Departments => Set<Department>();
@@ -24,6 +32,24 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     public DbSet<OrganizationSettings> OrganizationSettings => Set<OrganizationSettings>();
+
+    public DbSet<PermitRequest> Permits => Set<PermitRequest>();
+
+    public DbSet<HotWorkPermit> HotWorkPermits => Set<HotWorkPermit>();
+
+    public DbSet<ColdWorkPermit> ColdWorkPermits => Set<ColdWorkPermit>();
+
+    public DbSet<ConfinedSpacePermit> ConfinedSpacePermits => Set<ConfinedSpacePermit>();
+
+    public DbSet<ExcavationPermit> ExcavationPermits => Set<ExcavationPermit>();
+
+    public DbSet<ElectricalLotoPermit> ElectricalLotoPermits => Set<ElectricalLotoPermit>();
+
+    public DbSet<RadiographyPermit> RadiographyPermits => Set<RadiographyPermit>();
+
+    public DbSet<PermitCertificate> PermitCertificates => Set<PermitCertificate>();
+
+    public DbSet<PermitAuditLog> PermitAuditLogs => Set<PermitAuditLog>();
 
     public async Task<ITransactionScope> BeginTransactionAsync(CancellationToken cancellationToken)
     {
@@ -44,6 +70,32 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         builder.Entity<IdentityUserToken<Guid>>().ToTable("UserTokens");
 
         builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        var isPostgreSql = Database.IsNpgsql();
+
+        builder.Entity<ApplicationUser>()
+            .HasIndex(u => u.ExternalSubjectId)
+            .IsUnique()
+            .HasFilter(isPostgreSql ? "\"ExternalSubjectId\" IS NOT NULL" : "[ExternalSubjectId] IS NOT NULL");
+
+        builder.Entity<Department>()
+            .HasIndex(d => d.Code)
+            .IsUnique()
+            .HasFilter(isPostgreSql ? "\"IsDeleted\" = false" : "[IsDeleted] = 0");
+
+        if (isPostgreSql)
+        {
+            builder.Entity<PermitRequest>()
+                .Property<uint>("xmin")
+                .IsRowVersion();
+        }
+        else
+        {
+            builder.Entity<PermitRequest>()
+                .Property<byte[]>("row_version")
+                .HasColumnName("row_version")
+                .IsRowVersion();
+        }
     }
 
     private sealed class EfTransactionScope(IDbContextTransaction transaction) : ITransactionScope

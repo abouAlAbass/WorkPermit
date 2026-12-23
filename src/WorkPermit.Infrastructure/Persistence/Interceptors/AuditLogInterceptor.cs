@@ -52,7 +52,7 @@ internal sealed class AuditLogInterceptor(
 
         foreach (var entry in context.ChangeTracker.Entries())
         {
-            if (entry.Entity is AuditLog ||
+            if (entry.Entity is AuditLog or PermitAuditLog ||
                 entry.State is EntityState.Detached or EntityState.Unchanged)
             {
                 continue;

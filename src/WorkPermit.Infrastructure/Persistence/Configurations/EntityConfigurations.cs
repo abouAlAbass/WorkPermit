@@ -14,10 +14,6 @@ internal sealed class ApplicationUserConfiguration : IEntityTypeConfiguration<Ap
         builder.Property(u => u.DisplayName).HasMaxLength(200).IsRequired();
         builder.Property(u => u.ExternalSubjectId).HasMaxLength(256);
 
-        builder.HasIndex(u => u.ExternalSubjectId)
-            .IsUnique()
-            .HasFilter("[ExternalSubjectId] IS NOT NULL");
-
         builder.HasOne<Department>()
             .WithMany()
             .HasForeignKey(u => u.DepartmentId)
@@ -58,10 +54,6 @@ internal sealed class DepartmentConfiguration : IEntityTypeConfiguration<Departm
         builder.Property(d => d.Code).HasMaxLength(32).IsRequired();
         builder.Property(d => d.Name).HasMaxLength(150).IsRequired();
         builder.Property(d => d.Description).HasMaxLength(500);
-
-        builder.HasIndex(d => d.Code)
-            .IsUnique()
-            .HasFilter("[IsDeleted] = 0");
 
         builder.HasOne(d => d.ParentDepartment)
             .WithMany()

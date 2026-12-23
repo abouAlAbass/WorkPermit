@@ -6,11 +6,17 @@ public interface ICurrentUserService
 
     string? UserName { get; }
 
+    Guid? DepartmentId { get; }
+
     bool IsAuthenticated { get; }
 
     bool HasPermission(string permission);
 
+    bool IsInRole(string role);
+
     IReadOnlyCollection<string> Permissions { get; }
+
+    IReadOnlyCollection<string> Roles { get; }
 }
 
 public interface ICorrelationContext

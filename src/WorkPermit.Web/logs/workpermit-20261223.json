@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-23T10:20:56Z","level":"Error","message":"Failed executing DbCommand (\u002214\u0022ms) [Parameters=[\u0022\u0022], CommandType=\u0027Text\u0027, CommandTimeout=\u002730\u0027]\u0022\n\u0022\u0022SELECT \\\u0022MigrationId\\\u0022, \\\u0022ProductVersion\\\u0022\nFROM \\\u0022__EFMigrationsHistory\\\u0022\nORDER BY \\\u0022MigrationId\\\u0022;\u0022"}

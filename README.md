@@ -49,10 +49,18 @@ All frontend assets are served locally from `src/WorkPermit.Web/wwwroot/lib`:
    ```
 
 3. **Apply EF Core migrations and run**:
-   ```bash
-   dotnet ef database update --project src/WorkPermit.Infrastructure --startup-project src/WorkPermit.Web
-   dotnet run --project src/WorkPermit.Web
-   ```
+   - SQL Server (default, `Database:Provider = "SqlServer"`):
+     ```bash
+     dotnet ef database update --context ApplicationDbContext --project src/WorkPermit.Infrastructure --startup-project src/WorkPermit.Web
+     ```
+   - PostgreSQL (`Database:Provider = "PostgreSql"`, preconfigured for local testing in `src/WorkPermit.Web/appsettings.Development.json` against `my-postgres` on `localhost:5432` / `work_permit_db`):
+     ```bash
+     ASPNETCORE_ENVIRONMENT=Development dotnet ef database update --context PostgreSqlApplicationDbContext --project src/WorkPermit.Infrastructure --startup-project src/WorkPermit.Web
+     ```
+   - Run the application:
+     ```bash
+     dotnet run --project src/WorkPermit.Web
+     ```
    The initial administrator account is created with `MustChangePassword = true`.
 
 ## Authentication Modes

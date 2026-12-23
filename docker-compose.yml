@@ -15,6 +15,23 @@ services:
       timeout: 5s
       retries: 10
 
+  postgres:
+    image: postgres:17
+    container_name: my-postgres
+    environment:
+      POSTGRES_DB: work_permit_db
+      POSTGRES_USER: workpermit_admin
+      POSTGRES_PASSWORD: "${WORKPERMIT_POSTGRES_PASSWORD:-openpgpwd}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - workpermit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workpermit_admin -d work_permit_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   mailpit:
     image: axllent/mailpit:latest
     container_name: workpermit-mailpit
@@ -24,3 +41,4 @@ services:
 
 volumes:
   workpermit_sqldata:
+  workpermit_pgdata:

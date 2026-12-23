@@ -29,7 +29,18 @@
         <span>@L["AppTitle"]</span>
       </a>
       <nav class="nav flex-column gap-1" aria-label="Main navigation">
-        <a class="nav-link" asp-page="/Index"><i class="bi bi-speedometer2 me-2"></i>@L["Nav_Dashboard"]</a>
+        @if (CurrentUser.HasPermission(Permissions.DashboardAdmin))
+        {
+          <a class="nav-link" asp-page="/Admin/Dashboard"><i class="bi bi-shield-check me-2"></i>@L["Ptw_AdminDashboardTitle"]</a>
+        }
+        @if (CurrentUser.HasPermission(Permissions.DashboardRequestor))
+        {
+          <a class="nav-link" asp-page="/Requestor/Dashboard"><i class="bi bi-speedometer2 me-2"></i>@L["Ptw_RequestorDashboardTitle"]</a>
+        }
+        @if (CurrentUser.HasPermission(Permissions.PermitsCreate))
+        {
+          <a class="nav-link" asp-page="/Permits/Create"><i class="bi bi-file-earmark-plus me-2"></i>@L["Ptw_NewPermit"]</a>
+        }
         @if (CurrentUser.HasPermission(Permissions.UsersRead))
         {
           <a class="nav-link" asp-page="/Users/Index"><i class="bi bi-people me-2"></i>@L["Nav_Users"]</a>
