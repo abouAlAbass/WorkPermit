@@ -29,6 +29,11 @@ public sealed class DatabaseSeeder(
     public const string DefaultDepartmentCode = "OPS";
     public const string DefaultDepartmentName = "Operations";
 
+    public async Task MigrateAsync(CancellationToken cancellationToken = default)
+    {
+        await dbContext.Database.MigrateAsync(cancellationToken);
+    }
+
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
         await SeedOrganizationSettingsAsync(cancellationToken);

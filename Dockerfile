@@ -38,6 +38,7 @@ ENV ASPNETCORE_ENVIRONMENT=Production \
     ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_FORWARDEDHEADERS_ENABLED=true \
     Database__Provider=PostgreSql \
+    Database__MigrateOnStartup=true \
     DOTNET_EnableDiagnostics=0
 
 EXPOSE 8080

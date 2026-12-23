@@ -106,11 +106,23 @@ var isSeedOnly = args.Any(a =>
     a.Equals("--seed-only", StringComparison.OrdinalIgnoreCase) ||
     a.StartsWith("--seed-only=", StringComparison.OrdinalIgnoreCase));
 
-if (app.Configuration.GetValue("Database:SeedOnStartup", false) || isSeedOnly)
+var migrateOnStartup = app.Configuration.GetValue("Database:MigrateOnStartup", false);
+var seedOnStartup = app.Configuration.GetValue("Database:SeedOnStartup", false) || isSeedOnly;
+
+if (migrateOnStartup || seedOnStartup)
 {
     using var scope = app.Services.CreateScope();
     var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
-    await seeder.SeedAsync();
+
+    if (migrateOnStartup)
+    {
+        await seeder.MigrateAsync();
+    }
+
+    if (seedOnStartup)
+    {
+        await seeder.SeedAsync();
+    }
 
     if (isSeedOnly)
     {

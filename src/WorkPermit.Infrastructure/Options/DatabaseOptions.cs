@@ -9,6 +9,8 @@ public sealed class DatabaseOptions
     [Required]
     public string Provider { get; set; } = DatabaseProviders.SqlServer;
 
+    public bool MigrateOnStartup { get; set; }
+
     public bool SeedOnStartup { get; set; }
 }
 
