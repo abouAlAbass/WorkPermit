@@ -26,6 +26,10 @@ public interface ICorrelationContext
 
 public interface IUnitOfWork
 {
+    Task<TResult> ExecuteAsync<TResult>(
+        Func<CancellationToken, Task<TResult>> operation,
+        CancellationToken cancellationToken);
+
     Task<ITransactionScope> BeginTransactionAsync(CancellationToken cancellationToken);
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);

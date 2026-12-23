@@ -23,6 +23,9 @@ public sealed class DispatcherAndPipelineTests
 
         result.IsSuccess.ShouldBeTrue();
         result.Value.ShouldBe("ok:valid");
+        await uow.Received(1).ExecuteAsync(
+            Arg.Any<Func<CancellationToken, Task<Result<string>>>>(),
+            Arg.Any<CancellationToken>());
         await uow.Received(1).BeginTransactionAsync(Arg.Any<CancellationToken>());
         await uow.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
         await tx.Received(1).CommitAsync(Arg.Any<CancellationToken>());
@@ -60,6 +63,22 @@ public sealed class DispatcherAndPipelineTests
     }
 
     [Fact]
+    public async Task SendAsync_TransactionalCommand_ExceptionWithRollbackFailure_PreservesOriginalException()
+    {
+        var (sp, _, tx, _, _) = BuildServices(isAuthenticated: true, permissions: ["Test.Run"]);
+        tx.RollbackAsync(Arg.Any<CancellationToken>())
+            .Returns(_ => Task.FromException(new TimeoutException("Connection lost during rollback")));
+        var dispatcher = sp.GetRequiredService<IDispatcher>();
+
+        var ex = await Should.ThrowAsync<InvalidOperationException>(
+            () => dispatcher.SendAsync(new SampleCommand("throw"), CancellationToken.None));
+
+        ex.Message.ShouldBe("Unexpected failure");
+        await tx.DidNotReceive().CommitAsync(Arg.Any<CancellationToken>());
+        await tx.Received(1).RollbackAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task SendAsync_NonTransactionalCommand_DoesNotOpenTransaction()
     {
         var (sp, uow, _, _, _) = BuildServices(isAuthenticated: true, permissions: []);
@@ -68,6 +87,9 @@ public sealed class DispatcherAndPipelineTests
         var result = await dispatcher.SendAsync(new NonTxCommand("ping"), CancellationToken.None);
 
         result.IsSuccess.ShouldBeTrue();
+        await uow.DidNotReceive().ExecuteAsync(
+            Arg.Any<Func<CancellationToken, Task<Result>>>(),
+            Arg.Any<CancellationToken>());
         await uow.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
     }
 
@@ -120,6 +142,14 @@ public sealed class DispatcherAndPipelineTests
 
         var tx = Substitute.For<ITransactionScope>();
         var uow = Substitute.For<IUnitOfWork>();
+        uow.ExecuteAsync(
+                Arg.Any<Func<CancellationToken, Task<Result<string>>>>(),
+                Arg.Any<CancellationToken>())
+            .Returns(ci => ci.Arg<Func<CancellationToken, Task<Result<string>>>>()(ci.Arg<CancellationToken>()));
+        uow.ExecuteAsync(
+                Arg.Any<Func<CancellationToken, Task<Result>>>(),
+                Arg.Any<CancellationToken>())
+            .Returns(ci => ci.Arg<Func<CancellationToken, Task<Result>>>()(ci.Arg<CancellationToken>()));
         uow.BeginTransactionAsync(Arg.Any<CancellationToken>()).Returns(tx);
 
         var currentUser = Substitute.For<ICurrentUserService>();

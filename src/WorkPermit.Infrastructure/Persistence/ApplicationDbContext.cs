@@ -51,6 +51,28 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, Applicati
 
     public DbSet<PermitAuditLog> PermitAuditLogs => Set<PermitAuditLog>();
 
+    public Task<TResult> ExecuteAsync<TResult>(
+        Func<CancellationToken, Task<TResult>> operation,
+        CancellationToken cancellationToken)
+    {
+        var strategy = Database.CreateExecutionStrategy();
+        var attempt = 0;
+
+        return strategy.ExecuteAsync(
+            state: operation,
+            operation: async (context, op, ct) =>
+            {
+                if (attempt++ > 0)
+                {
+                    context.ChangeTracker.Clear();
+                }
+
+                return await op(ct);
+            },
+            verifySucceeded: null,
+            cancellationToken: cancellationToken);
+    }
+
     public async Task<ITransactionScope> BeginTransactionAsync(CancellationToken cancellationToken)
     {
         var transaction = await Database.BeginTransactionAsync(cancellationToken);

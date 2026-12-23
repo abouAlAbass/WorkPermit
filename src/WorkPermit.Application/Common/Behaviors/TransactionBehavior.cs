@@ -13,37 +13,48 @@ internal sealed class TransactionBehavior<TRequest, TResponse>(IUnitOfWork unitO
         typeof(TRequest).GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICommand<>)) &&
         !typeof(INonTransactionalCommand).IsAssignableFrom(typeof(TRequest));
 
-    public async Task<TResponse> HandleAsync(
+    public Task<TResponse> HandleAsync(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
         if (!IsTransactionalCommand)
         {
-            return await next(cancellationToken);
+            return next(cancellationToken);
         }
 
-        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
-        try
+        return unitOfWork.ExecuteAsync(async ct =>
         {
-            var response = await next(cancellationToken);
-
-            if (response.IsSuccess)
+            await using var transaction = await unitOfWork.BeginTransactionAsync(ct);
+            try
             {
-                await unitOfWork.SaveChangesAsync(cancellationToken);
-                await transaction.CommitAsync(cancellationToken);
-            }
-            else
-            {
-                await transaction.RollbackAsync(cancellationToken);
-            }
+                var response = await next(ct);
 
-            return response;
-        }
-        catch
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            throw;
-        }
+                if (response.IsSuccess)
+                {
+                    await unitOfWork.SaveChangesAsync(ct);
+                    await transaction.CommitAsync(ct);
+                }
+                else
+                {
+                    await transaction.RollbackAsync(ct);
+                }
+
+                return response;
+            }
+            catch
+            {
+                try
+                {
+                    await transaction.RollbackAsync(CancellationToken.None);
+                }
+                catch
+                {
+                    // Preserve the original exception so retrying execution strategies and callers see the root cause.
+                }
+
+                throw;
+            }
+        }, cancellationToken);
     }
 }
