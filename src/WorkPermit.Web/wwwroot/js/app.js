@@ -11,6 +11,7 @@
     "claude",
     "sap"
   ]);
+  const FIXED_PRIMARY_THEMES = new Set(["Claude", "Sap", "claude", "sap"]);
 
   function resolveEffectiveTheme(mode) {
     if (mode === "system") {
@@ -29,14 +30,17 @@
     });
   }
 
-  function applyTheme(mode) {
+  function applyTheme(mode, persistCookie = true) {
     if (!ALLOWED_THEMES.has(mode)) {
       return;
     }
     const effective = resolveEffectiveTheme(mode);
     document.documentElement.setAttribute("data-bs-theme", effective);
     document.documentElement.setAttribute("data-theme-mode", mode);
-    document.cookie = `${THEME_COOKIE_NAME}=${encodeURIComponent(mode)}; path=/; max-age=31536000; SameSite=Lax`;
+    if (persistCookie) {
+      const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${THEME_COOKIE_NAME}=${encodeURIComponent(mode)}; path=/; max-age=31536000; SameSite=Lax${secureFlag}`;
+    }
     syncThemeMenuState(mode);
   }
 
@@ -44,14 +48,6 @@
     const meta = document.querySelector('meta[name="request-verification-token"]');
     return meta ? meta.getAttribute("content") : null;
   }
-
-  // Attach Antiforgery token to all htmx non-GET requests
-  document.addEventListener("htmx:configRequest", (event) => {
-    const token = getAntiforgeryToken();
-    if (token) {
-      event.detail.headers["RequestVerificationToken"] = token;
-    }
-  });
 
   // Theme selector buttons
   document.addEventListener("click", (event) => {
@@ -65,7 +61,7 @@
       return;
     }
 
-    applyTheme(mode);
+    applyTheme(mode, true);
 
     const token = getAntiforgeryToken();
     const isAuthenticated = document.documentElement.getAttribute("data-authenticated") === "true";
@@ -85,32 +81,91 @@
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     mediaQuery.addEventListener("change", () => {
       if (document.documentElement.getAttribute("data-theme-mode") === "system") {
-        applyTheme("system");
+        applyTheme("system", false);
       }
     });
   }
 
   // Toggle PTW subtype panels without inline scripts or styles (strict CSP)
   function syncPermitSubtypePanels() {
-    const selector = document.querySelector("[data-permit-type-selector]");
-    if (!selector) {
+    let selectedValue = null;
+    const checkedRadio = document.querySelector("[data-permit-type-radio]:checked");
+    if (checkedRadio) {
+      selectedValue = checkedRadio.value;
+    } else {
+      const selector = document.querySelector("[data-permit-type-selector]");
+      if (selector) {
+        selectedValue = selector.value;
+      }
+    }
+
+    if (!selectedValue) {
       return;
     }
 
-    const selectedValue = selector.value;
     document.querySelectorAll("[data-permit-subtype-panel]").forEach((panel) => {
       const targetType = panel.getAttribute("data-permit-subtype-panel");
-      if (targetType === selectedValue) {
-        panel.classList.remove("d-none");
-      } else {
-        panel.classList.add("d-none");
+      panel.classList.toggle("d-none", targetType !== selectedValue);
+    });
+  }
+
+  // Settings page: indicate when selected theme uses a fixed primary palette
+  function syncSettingsBrandColorState() {
+    const brandSection = document.querySelector("[data-brand-color-section]");
+    if (!brandSection) {
+      return;
+    }
+
+    const selectedThemeInput = document.querySelector("[data-settings-theme-input]:checked");
+    const themeValue = selectedThemeInput ? selectedThemeInput.value : "";
+    const isFixed = FIXED_PRIMARY_THEMES.has(themeValue);
+    const notice = document.querySelector("[data-brand-color-fixed-notice]");
+
+    brandSection.classList.toggle("wp-muted-section", isFixed);
+    if (notice) {
+      notice.classList.toggle("d-none", !isFixed);
+    }
+  }
+
+  // Admin dashboard quick-approve confirmation modal
+  function wireApproveConfirmationModal() {
+    const modalEl = document.getElementById("approvePermitModal");
+    if (!modalEl) {
+      return;
+    }
+
+    modalEl.addEventListener("show.bs.modal", (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) {
+        return;
       }
+
+      const permitId = trigger.getAttribute("data-permit-id") || "";
+      const concurrencyStamp = trigger.getAttribute("data-concurrency-stamp") || "";
+      const permitNumber = trigger.getAttribute("data-permit-number") || "";
+      const permitTitle = trigger.getAttribute("data-permit-title") || "";
+
+      const idInput = modalEl.querySelector("[data-approve-permit-id]");
+      const stampInput = modalEl.querySelector("[data-approve-concurrency-stamp]");
+      const numberLabel = modalEl.querySelector("[data-approve-permit-number]");
+      const titleLabel = modalEl.querySelector("[data-approve-permit-title]");
+
+      if (idInput) idInput.value = permitId;
+      if (stampInput) stampInput.value = concurrencyStamp;
+      if (numberLabel) numberLabel.textContent = permitNumber;
+      if (titleLabel) titleLabel.textContent = permitTitle;
     });
   }
 
   document.addEventListener("change", (event) => {
-    if (event.target && event.target.matches("[data-permit-type-selector]")) {
+    if (!event.target) {
+      return;
+    }
+    if (event.target.matches("[data-permit-type-selector], [data-permit-type-radio]")) {
       syncPermitSubtypePanels();
+    }
+    if (event.target.matches("[data-settings-theme-input]")) {
+      syncSettingsBrandColorState();
     }
   });
 
@@ -118,9 +173,17 @@
   document.addEventListener("DOMContentLoaded", () => {
     const initialMode = document.documentElement.getAttribute("data-theme-mode");
     if (initialMode && ALLOWED_THEMES.has(initialMode)) {
-      syncThemeMenuState(initialMode);
+      if (initialMode === "system") {
+        applyTheme("system", false);
+      } else {
+        syncThemeMenuState(initialMode);
+      }
     }
+
     syncPermitSubtypePanels();
+    syncSettingsBrandColorState();
+    wireApproveConfirmationModal();
+
     document.querySelectorAll(".toast[data-wp-autohide='true']").forEach((el) => {
       if (window.bootstrap && window.bootstrap.Toast) {
         new window.bootstrap.Toast(el).show();
@@ -148,18 +211,39 @@
           toast.className = "toast";
           toast.setAttribute("role", "status");
           toast.setAttribute("aria-live", "polite");
+
           const header = document.createElement("div");
           header.className = "toast-header";
+
+          const icon = document.createElement("i");
+          icon.className = "bi bi-bell-fill text-primary me-2";
+          icon.setAttribute("aria-hidden", "true");
+          header.appendChild(icon);
+
           const title = document.createElement("strong");
           title.className = "me-auto";
           title.textContent = payload.title || "Notification";
           header.appendChild(title);
+
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn-close";
+          closeBtn.setAttribute("data-bs-dismiss", "toast");
+          closeBtn.setAttribute("aria-label", "Close");
+          header.appendChild(closeBtn);
+
           const body = document.createElement("div");
           body.className = "toast-body";
           body.textContent = payload.message || "";
+
           toast.appendChild(header);
           toast.appendChild(body);
           container.appendChild(toast);
+
+          toast.addEventListener("hidden.bs.toast", () => {
+            toast.remove();
+          });
+
           new window.bootstrap.Toast(toast).show();
         }
       });

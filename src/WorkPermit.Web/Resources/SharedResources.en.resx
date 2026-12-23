@@ -157,4 +157,119 @@
   <data name="Ptw_AuditActor" xml:space="preserve"><value>Actor</value></data>
   <data name="Ptw_AuditAction" xml:space="preserve"><value>Action</value></data>
   <data name="Ptw_AuditComment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Nav_MainNavigation" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="Nav_Section_Operations" xml:space="preserve"><value>Work Permits</value></data>
+  <data name="Nav_Section_Admin" xml:space="preserve"><value>Administration</value></data>
+  <data name="Nav_Section_System" xml:space="preserve"><value>System</value></data>
+  <data name="Nav_OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+  <data name="A11y_SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Pagination_Label" xml:space="preserve"><value>Pagination</value></data>
+  <data name="Pagination_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Pagination_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Pagination_Summary" xml:space="preserve"><value>Page {0} of {1} ({2} items)</value></data>
+  <data name="Settings_FixedPrimaryNotice" xml:space="preserve"><value>This theme uses its own fixed primary palette and ignores the organization brand color.</value></data>
+  <data name="BrandColor_Indigo" xml:space="preserve"><value>Indigo</value></data>
+  <data name="BrandColor_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="BrandColor_Teal" xml:space="preserve"><value>Teal</value></data>
+  <data name="BrandColor_Emerald" xml:space="preserve"><value>Emerald</value></data>
+  <data name="BrandColor_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="BrandColor_Crimson" xml:space="preserve"><value>Crimson</value></data>
+  <data name="BrandColor_Purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="BrandColor_Slate" xml:space="preserve"><value>Slate</value></data>
+  <data name="Ptw_StatusLabel_Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Ptw_StatusLabel_Submitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="Ptw_StatusLabel_Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Ptw_StatusLabel_Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Ptw_StatusLabel_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Ptw_StatusLabel_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Ptw_StatusLabel_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Ptw_Type_HotWork" xml:space="preserve"><value>Hot Work</value></data>
+  <data name="Ptw_Type_ColdWork" xml:space="preserve"><value>Cold Work</value></data>
+  <data name="Ptw_Type_ConfinedSpace" xml:space="preserve"><value>Confined Space</value></data>
+  <data name="Ptw_Type_Excavation" xml:space="preserve"><value>Excavation</value></data>
+  <data name="Ptw_Type_ElectricalLoto" xml:space="preserve"><value>Electrical LOTO</value></data>
+  <data name="Ptw_Type_Radiography" xml:space="preserve"><value>Radiography</value></data>
+  <data name="Ptw_Atex_None" xml:space="preserve"><value>Non-ATEX</value></data>
+  <data name="Ptw_Cert_LotoIsolation" xml:space="preserve"><value>LOTO Isolation</value></data>
+  <data name="Ptw_Cert_GasTest" xml:space="preserve"><value>Gas Test</value></data>
+  <data name="Ptw_Cert_LiftingPlan" xml:space="preserve"><value>Lifting Plan</value></data>
+  <data name="Ptw_Cert_WorkingAtHeights" xml:space="preserve"><value>Working at Heights</value></data>
+  <data name="Ptw_Cert_LineBreaking" xml:space="preserve"><value>Line Breaking</value></data>
+  <data name="Ptw_Cert_VehicleEntry" xml:space="preserve"><value>Vehicle Entry</value></data>
+  <data name="Ptw_AuditAction_Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Ptw_AuditAction_Updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Ptw_AuditAction_Submitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="Ptw_AuditAction_Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Ptw_AuditAction_Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Ptw_AuditAction_Activated" xml:space="preserve"><value>Activated</value></data>
+  <data name="Ptw_AuditAction_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Ptw_AuditAction_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Ptw_AuditAction_CertificateAdded" xml:space="preserve"><value>Certificate Added</value></data>
+  <data name="Ptw_AuditAction_CertificateVerified" xml:space="preserve"><value>Certificate Verified</value></data>
+  <data name="Ptw_AuditAction_CertificateRemoved" xml:space="preserve"><value>Certificate Removed</value></data>
+  <data name="Ptw_ConfirmApproveTitle" xml:space="preserve"><value>Confirm Approval</value></data>
+  <data name="Ptw_ConfirmApproveMessage" xml:space="preserve"><value>Are you sure you want to approve this work permit?</value></data>
+  <data name="Ptw_RejectModalTitle" xml:space="preserve"><value>Reject Permit</value></data>
+  <data name="Ptw_WorkflowProgress" xml:space="preserve"><value>Workflow Progress</value></data>
+  <data name="Users_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Users_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Users_Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Users_Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="Departments_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Departments_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Departments_Parent" xml:space="preserve"><value>Parent</value></data>
+  <data name="Departments_Manager" xml:space="preserve"><value>Manager</value></data>
+  <data name="Departments_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Roles_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Roles_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Roles_Permissions" xml:space="preserve"><value>Permissions</value></data>
+  <data name="Roles_Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Roles_SystemBadge" xml:space="preserve"><value>System</value></data>
+  <data name="EmailTemplates_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="EmailTemplates_Lang" xml:space="preserve"><value>Language</value></data>
+  <data name="EmailTemplates_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="EmailQueue_Recipient" xml:space="preserve"><value>Recipient</value></data>
+  <data name="EmailQueue_Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="EmailQueue_Attempts" xml:space="preserve"><value>Attempts</value></data>
+  <data name="EmailQueue_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="EmailStatus_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="EmailStatus_Processing" xml:space="preserve"><value>Processing</value></data>
+  <data name="EmailStatus_Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="EmailStatus_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="EmailStatus_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Notifications_MarkAllRead" xml:space="preserve"><value>Mark all read</value></data>
+  <data name="Notifications_MarkRead" xml:space="preserve"><value>Mark read</value></data>
+  <data name="Notifications_SendTitle" xml:space="preserve"><value>Send Notification</value></data>
+  <data name="Notifications_Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Notifications_TargetValue" xml:space="preserve"><value>Target Value</value></data>
+  <data name="Notifications_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Notifications_Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Notifications_Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Notifications_TargetUser" xml:space="preserve"><value>User</value></data>
+  <data name="Notifications_TargetRole" xml:space="preserve"><value>Role</value></data>
+  <data name="Notifications_TargetDepartment" xml:space="preserve"><value>Department</value></data>
+  <data name="NotifCat_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="NotifCat_Success" xml:space="preserve"><value>Success</value></data>
+  <data name="NotifCat_Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="NotifCat_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Logs_AuditTrail" xml:space="preserve"><value>Audit Trail</value></data>
+  <data name="Logs_JsonLogs" xml:space="preserve"><value>JSON Logs</value></data>
+  <data name="Logs_AuditTitle" xml:space="preserve"><value>Audit Log</value></data>
+  <data name="Logs_Utc" xml:space="preserve"><value>Date (UTC)</value></data>
+  <data name="Logs_Level" xml:space="preserve"><value>Level</value></data>
+  <data name="Logs_Request" xml:space="preserve"><value>Request</value></data>
+  <data name="Logs_Outcome" xml:space="preserve"><value>Outcome</value></data>
+  <data name="Logs_CorrelationId" xml:space="preserve"><value>Correlation ID</value></data>
+  <data name="Logs_Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Logs_Exception" xml:space="preserve"><value>Exception</value></data>
+  <data name="Logs_User" xml:space="preserve"><value>User</value></data>
+  <data name="Logs_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Logs_Entity" xml:space="preserve"><value>Entity</value></data>
+  <data name="Logs_Diff" xml:space="preserve"><value>Diff</value></data>
+  <data name="Logs_Before" xml:space="preserve"><value>Before</value></data>
+  <data name="Logs_After" xml:space="preserve"><value>After</value></data>
 </root>

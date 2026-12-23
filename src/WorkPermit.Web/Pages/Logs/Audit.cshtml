@@ -1,30 +1,41 @@
 @page
 @model WorkPermit.Web.Pages.Logs.AuditModel
 @{
-    ViewData["Title"] = L["Nav_Logs"];
-    ViewData["Breadcrumb"] = L["Nav_Logs"];
+    ViewData["Title"] = L["Logs_AuditTitle"];
+    ViewData["Breadcrumb"] = L["Logs_AuditTitle"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">Audit</h1>
-  <a asp-page="/Logs/Index" class="btn btn-outline-secondary btn-sm">JSON Logs</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Logs_AuditTitle"]</h1>
+  <a asp-page="/Logs/Index" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-journal-text me-1" aria-hidden="true"></i>@L["Logs_JsonLogs"]
+  </a>
 </div>
 
-<form method="get" class="row g-2 mb-3">
-  <div class="col-md-3">
-    <input type="text" name="entityName" value="@Model.EntityName" class="form-control form-control-sm" placeholder="Entity" />
-  </div>
-  <div class="col-md-2">
-    <input type="text" name="action" value="@Model.ActionFilter" class="form-control form-control-sm" placeholder="Action" />
-  </div>
-  <div class="col-md-3">
-    <input type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="CorrelationId" />
-  </div>
-  <div class="col-auto">
-    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+<form method="get" class="card mb-4">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small" for="auditEntity">@L["Logs_Entity"]</label>
+        <input id="auditEntity" type="text" name="entityName" value="@Model.EntityName" class="form-control form-control-sm" placeholder="@L["Logs_Entity"]" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small" for="auditAction">@L["Logs_Action"]</label>
+        <input id="auditAction" type="text" name="action" value="@Model.ActionFilter" class="form-control form-control-sm" placeholder="@L["Logs_Action"]" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small" for="auditCorr">@L["Logs_CorrelationId"]</label>
+        <input id="auditCorr" type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="@L["Logs_CorrelationId"]" />
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>@L["Common_Search"]
+        </button>
+      </div>
+    </div>
   </div>
 </form>
 
-<div class="card shadow-sm">
+<div class="card">
   @if (Model.Items.Items.Count == 0)
   {
     <partial name="_EmptyState" model="null" />
@@ -35,11 +46,11 @@
       <table class="table table-sm table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>UTC</th>
-            <th>User</th>
-            <th>Action</th>
-            <th>Entity</th>
-            <th>CorrelationId</th>
+            <th>@L["Logs_Utc"]</th>
+            <th>@L["Logs_User"]</th>
+            <th>@L["Logs_Action"]</th>
+            <th>@L["Logs_Entity"]</th>
+            <th>@L["Logs_CorrelationId"]</th>
           </tr>
         </thead>
         <tbody>
@@ -54,14 +65,14 @@
                 @if (!string.IsNullOrWhiteSpace(item.NewValuesJson) || !string.IsNullOrWhiteSpace(item.OldValuesJson))
                 {
                   <details class="small text-body-secondary">
-                    <summary>Diff</summary>
+                    <summary>@L["Logs_Diff"]</summary>
                     @if (!string.IsNullOrWhiteSpace(item.OldValuesJson))
                     {
-                      <div>Before: <code>@item.OldValuesJson</code></div>
+                      <div>@L["Logs_Before"]: <code>@item.OldValuesJson</code></div>
                     }
                     @if (!string.IsNullOrWhiteSpace(item.NewValuesJson))
                     {
-                      <div>After: <code>@item.NewValuesJson</code></div>
+                      <div>@L["Logs_After"]: <code>@item.NewValuesJson</code></div>
                     }
                   </details>
                 }
@@ -72,5 +83,6 @@
         </tbody>
       </table>
     </div>
+    <partial name="_Pagination" model="(Model.Items.Page, Model.Items.TotalPages, Model.Items.TotalCount)" />
   }
 </div>

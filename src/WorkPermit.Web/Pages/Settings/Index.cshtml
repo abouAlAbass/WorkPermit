@@ -3,49 +3,86 @@
 @{
     ViewData["Title"] = L["Settings_Title"];
     ViewData["Breadcrumb"] = L["Settings_Title"];
+
+    var themeOptions = new (ThemeMode Mode, string PreviewClass, string LabelKey)[]
+    {
+        (ThemeMode.System, "wp-preview-system", "Theme_System"),
+        (ThemeMode.Light, "wp-preview-light", "Theme_Light"),
+        (ThemeMode.Dark, "wp-preview-dark", "Theme_Dark"),
+        (ThemeMode.CorporateBlue, "wp-preview-corporate-blue", "Theme_CorporateBlue"),
+        (ThemeMode.EmeraldSlate, "wp-preview-emerald-slate", "Theme_EmeraldSlate"),
+        (ThemeMode.Claude, "wp-preview-claude", "Theme_Claude"),
+        (ThemeMode.Sap, "wp-preview-sap", "Theme_Sap")
+    };
 }
 <div class="row justify-content-center">
-  <div class="col-lg-8">
+  <div class="col-xl-9 col-lg-10">
     <div class="card shadow-sm">
       <div class="card-header">
-        <h1 class="h5 mb-0">@L["Settings_Title"]</h1>
+        <h1 class="h4 mb-0"><i class="bi bi-sliders me-2 text-primary" aria-hidden="true"></i>@L["Settings_Title"]</h1>
       </div>
       <div class="card-body">
         <form method="post">
           <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
           <div class="mb-4">
-            <label asp-for="Input.DefaultTheme" class="form-label">@L["Settings_DefaultTheme"]</label>
-            <select asp-for="Input.DefaultTheme" class="form-select">
-              <option value="@ThemeMode.System">@L["Theme_System"]</option>
-              <option value="@ThemeMode.Light">@L["Theme_Light"]</option>
-              <option value="@ThemeMode.Dark">@L["Theme_Dark"]</option>
-              <option value="@ThemeMode.CorporateBlue">@L["Theme_CorporateBlue"]</option>
-              <option value="@ThemeMode.EmeraldSlate">@L["Theme_EmeraldSlate"]</option>
-              <option value="@ThemeMode.Claude">@L["Theme_Claude"]</option>
-              <option value="@ThemeMode.Sap">@L["Theme_Sap"]</option>
-            </select>
-          </div>
-
-          <div class="mb-4">
-            <label class="form-label d-block">@L["Settings_BrandColor"]</label>
-            <div class="row g-2">
-              @foreach (var color in Model.BrandColorKeys)
+            <label class="form-label fw-semibold d-block mb-2">@L["Settings_DefaultTheme"]</label>
+            <div class="row g-3">
+              @foreach (var opt in themeOptions)
               {
-                <div class="col-6 col-md-3">
-                  <div class="form-check border rounded p-2">
-                    <input class="form-check-input" type="radio" asp-for="Input.BrandColorKey" value="@color" id="brand-@color" />
-                    <label class="form-check-label d-flex align-items-center gap-2" for="brand-@color">
-                      <span class="brand-swatch brand-swatch-@color"></span>
-                      <span class="text-capitalize">@color</span>
-                    </label>
-                  </div>
+                var inputId = $"theme-{opt.Mode}";
+                <div class="col-6 col-md-4 col-xl-3">
+                  <input class="visually-hidden wp-selectable-input"
+                         type="radio"
+                         asp-for="Input.DefaultTheme"
+                         value="@opt.Mode"
+                         id="@inputId"
+                         data-settings-theme-input="true" />
+                  <label class="wp-selectable-card" for="@inputId">
+                    <div class="wp-theme-preview @opt.PreviewClass mb-2" aria-hidden="true">
+                      <div class="wp-theme-preview-sidebar"></div>
+                      <div class="wp-theme-preview-main">
+                        <div class="wp-theme-preview-topbar"></div>
+                        <div class="wp-theme-preview-body">
+                          <div class="wp-theme-preview-pill"></div>
+                          <div class="wp-theme-preview-card"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="small fw-semibold text-center">@L[opt.LabelKey]</div>
+                  </label>
                 </div>
               }
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+          <div class="mb-4" data-brand-color-section="true">
+            <label class="form-label fw-semibold d-block mb-2">@L["Settings_BrandColor"]</label>
+            <div class="alert alert-info py-2 small d-none" role="status" data-brand-color-fixed-notice="true">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>@L["Settings_FixedPrimaryNotice"]
+            </div>
+            <div class="row g-2">
+              @foreach (var color in Model.BrandColorKeys)
+              {
+                var brandId = $"brand-{color}";
+                <div class="col-6 col-md-3">
+                  <input class="visually-hidden wp-selectable-input"
+                         type="radio"
+                         asp-for="Input.BrandColorKey"
+                         value="@color"
+                         id="@brandId" />
+                  <label class="wp-selectable-card d-flex align-items-center gap-2 py-2" for="@brandId">
+                    <span class="brand-swatch brand-swatch-@color" aria-hidden="true"></span>
+                    <span class="small fw-medium">@UiDisplayHelper.BrandColorLabel(L, color)</span>
+                  </label>
+                </div>
+              }
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@L["Common_Save"]
+          </button>
         </form>
       </div>
     </div>

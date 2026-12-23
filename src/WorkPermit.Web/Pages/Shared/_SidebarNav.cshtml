@@ -1,0 +1,132 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    bool IsActive(string pagePath) => currentPage.Equals(pagePath, StringComparison.OrdinalIgnoreCase);
+    bool IsPrefix(string prefix) => currentPage.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+
+    var showOperations = CurrentUser.HasPermission(Permissions.DashboardAdmin)
+        || CurrentUser.HasPermission(Permissions.DashboardRequestor)
+        || CurrentUser.HasPermission(Permissions.PermitsCreate);
+
+    var showAdmin = CurrentUser.HasPermission(Permissions.UsersRead)
+        || CurrentUser.HasPermission(Permissions.DepartmentsRead)
+        || CurrentUser.HasPermission(Permissions.RolesRead);
+
+    var showSystem = CurrentUser.HasPermission(Permissions.EmailTemplatesRead)
+        || CurrentUser.HasPermission(Permissions.EmailQueueRead)
+        || CurrentUser.HasPermission(Permissions.LogsRead)
+        || CurrentUser.HasPermission(Permissions.AuditLogsRead)
+        || CurrentUser.HasPermission(Permissions.SettingsManage)
+        || CurrentUser.IsAuthenticated;
+}
+<nav class="nav flex-column gap-1 wp-sidebar-nav" aria-label="@L["Nav_MainNavigation"]">
+  @if (showOperations)
+  {
+    <div class="wp-nav-section">@L["Nav_Section_Operations"]</div>
+    @if (CurrentUser.HasPermission(Permissions.DashboardAdmin))
+    {
+      <a class="nav-link @(IsActive("/Admin/Dashboard") ? "active" : string.Empty)"
+         aria-current="@(IsActive("/Admin/Dashboard") ? "page" : null)"
+         asp-page="/Admin/Dashboard">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>@L["Ptw_AdminDashboardTitle"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.DashboardRequestor))
+    {
+      <a class="nav-link @(IsActive("/Requestor/Dashboard") ? "active" : string.Empty)"
+         aria-current="@(IsActive("/Requestor/Dashboard") ? "page" : null)"
+         asp-page="/Requestor/Dashboard">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>@L["Ptw_RequestorDashboardTitle"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.PermitsCreate))
+    {
+      <a class="nav-link @(IsActive("/Permits/Create") ? "active" : string.Empty)"
+         aria-current="@(IsActive("/Permits/Create") ? "page" : null)"
+         asp-page="/Permits/Create">
+        <i class="bi bi-file-earmark-plus" aria-hidden="true"></i>
+        <span>@L["Ptw_NewPermit"]</span>
+      </a>
+    }
+  }
+
+  @if (showAdmin)
+  {
+    <div class="wp-nav-section">@L["Nav_Section_Admin"]</div>
+    @if (CurrentUser.HasPermission(Permissions.UsersRead))
+    {
+      <a class="nav-link @(IsPrefix("/Users/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/Users/") ? "page" : null)"
+         asp-page="/Users/Index">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>@L["Nav_Users"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.DepartmentsRead))
+    {
+      <a class="nav-link @(IsPrefix("/Departments/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/Departments/") ? "page" : null)"
+         asp-page="/Departments/Index">
+        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+        <span>@L["Nav_Departments"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.RolesRead))
+    {
+      <a class="nav-link @(IsPrefix("/Roles/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/Roles/") ? "page" : null)"
+         asp-page="/Roles/Index">
+        <i class="bi bi-key" aria-hidden="true"></i>
+        <span>@L["Nav_Roles"]</span>
+      </a>
+    }
+  }
+
+  @if (showSystem)
+  {
+    <div class="wp-nav-section">@L["Nav_Section_System"]</div>
+    <a class="nav-link @(IsPrefix("/Notifications/") ? "active" : string.Empty)"
+       aria-current="@(IsPrefix("/Notifications/") ? "page" : null)"
+       asp-page="/Notifications/Index">
+      <i class="bi bi-bell" aria-hidden="true"></i>
+      <span>@L["Nav_Notifications"]</span>
+    </a>
+    @if (CurrentUser.HasPermission(Permissions.EmailTemplatesRead))
+    {
+      <a class="nav-link @(IsPrefix("/EmailTemplates/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/EmailTemplates/") ? "page" : null)"
+         asp-page="/EmailTemplates/Index">
+        <i class="bi bi-envelope-paper" aria-hidden="true"></i>
+        <span>@L["Nav_EmailTemplates"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.EmailQueueRead))
+    {
+      <a class="nav-link @(IsPrefix("/EmailQueue/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/EmailQueue/") ? "page" : null)"
+         asp-page="/EmailQueue/Index">
+        <i class="bi bi-send-check" aria-hidden="true"></i>
+        <span>@L["Nav_EmailQueue"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.LogsRead) || CurrentUser.HasPermission(Permissions.AuditLogsRead))
+    {
+      <a class="nav-link @(IsPrefix("/Logs/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/Logs/") ? "page" : null)"
+         asp-page="/Logs/Index">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        <span>@L["Nav_Logs"]</span>
+      </a>
+    }
+    @if (CurrentUser.HasPermission(Permissions.SettingsManage))
+    {
+      <a class="nav-link @(IsPrefix("/Settings/") ? "active" : string.Empty)"
+         aria-current="@(IsPrefix("/Settings/") ? "page" : null)"
+         asp-page="/Settings/Index">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+        <span>@L["Nav_Settings"]</span>
+      </a>
+    }
+  }
+</nav>

@@ -4,52 +4,63 @@
     ViewData["Title"] = L["Nav_Roles"];
     ViewData["Breadcrumb"] = L["Nav_Roles"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_Roles"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_Roles"]</h1>
   @if (CurrentUser.HasPermission(Permissions.RolesManage))
   {
-    <a asp-page="/Roles/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["Common_Create"]</a>
+    <a asp-page="/Roles/Edit" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>@L["Common_Create"]
+    </a>
   }
 </div>
 
-<div class="card shadow-sm">
-  <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Permissions</th>
-          <th>Users</th>
-          <th>@L["Common_Actions"]</th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach (var role in Model.Items)
-        {
+<div class="card">
+  @if (Model.Items.Count == 0)
+  {
+    <partial name="_EmptyState" model="null" />
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
           <tr>
-            <td>
-              @role.Name
-              @if (role.IsSystemRole)
-              {
-                <span class="badge text-bg-info ms-1">System</span>
-              }
-            </td>
-            <td>@(role.Description ?? "-")</td>
-            <td><span class="badge text-bg-primary">@role.PermissionCount</span></td>
-            <td><span class="badge text-bg-secondary">@role.UserCount</span></td>
-            <td class="d-flex gap-1">
-              <a asp-page="/Roles/Edit" asp-route-id="@role.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
-              @if (!role.IsSystemRole && CurrentUser.HasPermission(Permissions.RolesManage))
-              {
-                <form method="post" asp-page-handler="Delete" asp-route-id="@role.Id">
-                  <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Delete"]</button>
-                </form>
-              }
-            </td>
+            <th>@L["Roles_Name"]</th>
+            <th>@L["Roles_Description"]</th>
+            <th>@L["Roles_Permissions"]</th>
+            <th>@L["Roles_Users"]</th>
+            <th class="text-end">@L["Common_Actions"]</th>
           </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          @foreach (var role in Model.Items)
+          {
+            <tr>
+              <td class="fw-medium">
+                @role.Name
+                @if (role.IsSystemRole)
+                {
+                  <span class="badge text-bg-info ms-1">@L["Roles_SystemBadge"]</span>
+                }
+              </td>
+              <td>@(role.Description ?? "-")</td>
+              <td><span class="badge text-bg-primary">@role.PermissionCount</span></td>
+              <td><span class="badge text-bg-secondary">@role.UserCount</span></td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <a asp-page="/Roles/Edit" asp-route-id="@role.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
+                  @if (!role.IsSystemRole && CurrentUser.HasPermission(Permissions.RolesManage))
+                  {
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@role.Id">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Delete"]</button>
+                    </form>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>

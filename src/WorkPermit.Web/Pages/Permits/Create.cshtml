@@ -3,13 +3,15 @@
 @{
     ViewData["Title"] = L["Ptw_CreateTitle"].Value;
     ViewData["Breadcrumb"] = L["Ptw_CreateTitle"].Value;
+
+    string InvalidClass(string fieldName) =>
+        ViewData.ModelState[fieldName]?.Errors.Count > 0 ? "is-invalid" : string.Empty;
 }
 
 <h1 class="h3 mb-4">@L["Ptw_CreateTitle"]</h1>
 
-<form method="post" class="card border-0 shadow-sm">
+<form method="post" class="card">
   <div class="card-body">
-    <div asp-validation-summary="All" class="alert alert-danger d-none" role="alert"></div>
     @if (!ViewData.ModelState.IsValid)
     {
       <div class="alert alert-danger" role="alert">
@@ -22,48 +24,79 @@
       </div>
     }
 
-    <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_GeneralInformation"]</h2>
+    <h2 class="h6 text-uppercase text-body-secondary mb-3">@L["Ptw_PermitType"]</h2>
+    <div class="row g-2 mb-4">
+      @foreach (var pt in Enum.GetValues<PermitType>())
+      {
+        var typeId = $"permit-type-{(int)pt}";
+        <div class="col-6 col-md-4 col-xl-2">
+          <input class="visually-hidden wp-selectable-input"
+                 type="radio"
+                 name="Input.PermitType"
+                 value="@((int)pt)"
+                 id="@typeId"
+                 checked="@(Model.Input.PermitType == pt)"
+                 data-permit-type-radio="true" />
+          <label class="wp-selectable-card text-center py-3" for="@typeId">
+            <i class="bi @UiDisplayHelper.PermitTypeIcon(pt) fs-4 d-block mb-1 text-primary" aria-hidden="true"></i>
+            <span class="small fw-semibold">@UiDisplayHelper.PermitTypeLabel(L, pt)</span>
+          </label>
+        </div>
+      }
+    </div>
+
+    <hr />
+
+    <h2 class="h6 text-uppercase text-body-secondary mb-3">@L["Ptw_GeneralInformation"]</h2>
     <div class="row g-3 mb-4">
-      <div class="col-md-4">
-        <label asp-for="Input.PermitType" class="form-label">@L["Ptw_PermitType"]</label>
-        <select asp-for="Input.PermitType" asp-items="Html.GetEnumSelectList<PermitType>()" class="form-select" data-permit-type-selector="true"></select>
-      </div>
-      <div class="col-md-4">
+      <div class="col-md-6">
         <label asp-for="Input.AtexZone" class="form-label">@L["Ptw_AtexZone"]</label>
-        <select asp-for="Input.AtexZone" asp-items="Html.GetEnumSelectList<AtexZone>()" class="form-select"></select>
+        <select asp-for="Input.AtexZone" class="form-select @InvalidClass("Input.AtexZone")">
+          @foreach (var zone in Enum.GetValues<AtexZone>())
+          {
+            <option value="@zone">@UiDisplayHelper.AtexZoneLabel(L, zone)</option>
+          }
+        </select>
+        <span asp-validation-for="Input.AtexZone" class="invalid-feedback"></span>
       </div>
       @if (CurrentUser.HasPermission(Permissions.PermitsReadAllDepartments) && Model.Departments.Count > 0)
       {
-        <div class="col-md-4">
+        <div class="col-md-6">
           <label asp-for="Input.DepartmentId" class="form-label">@L["Ptw_Department"]</label>
-          <select asp-for="Input.DepartmentId" class="form-select">
+          <select asp-for="Input.DepartmentId" class="form-select @InvalidClass("Input.DepartmentId")">
             <option value="">--</option>
             @foreach (var dept in Model.Departments)
             {
               <option value="@dept.Id">@dept.Code - @dept.Name</option>
             }
           </select>
+          <span asp-validation-for="Input.DepartmentId" class="invalid-feedback"></span>
         </div>
       }
       <div class="col-md-6">
-        <label asp-for="Input.Title" class="form-label">@L["Ptw_Title"]</label>
-        <input asp-for="Input.Title" class="form-control" />
+        <label asp-for="Input.Title" class="form-label">@L["Ptw_Title"] <span class="text-danger">*</span></label>
+        <input asp-for="Input.Title" class="form-control @InvalidClass("Input.Title")" required />
+        <span asp-validation-for="Input.Title" class="invalid-feedback"></span>
       </div>
       <div class="col-md-6">
         <label asp-for="Input.Location" class="form-label">@L["Ptw_Location"]</label>
-        <input asp-for="Input.Location" class="form-control" />
+        <input asp-for="Input.Location" class="form-control @InvalidClass("Input.Location")" />
+        <span asp-validation-for="Input.Location" class="invalid-feedback"></span>
       </div>
       <div class="col-md-6">
-        <label asp-for="Input.PlannedStartUtc" class="form-label">@L["Ptw_PlannedStart"]</label>
-        <input asp-for="Input.PlannedStartUtc" type="datetime-local" class="form-control" />
+        <label asp-for="Input.PlannedStartUtc" class="form-label">@L["Ptw_PlannedStart"] <span class="text-danger">*</span></label>
+        <input asp-for="Input.PlannedStartUtc" type="datetime-local" class="form-control @InvalidClass("Input.PlannedStartUtc")" required />
+        <span asp-validation-for="Input.PlannedStartUtc" class="invalid-feedback"></span>
       </div>
       <div class="col-md-6">
-        <label asp-for="Input.PlannedEndUtc" class="form-label">@L["Ptw_PlannedEnd"]</label>
-        <input asp-for="Input.PlannedEndUtc" type="datetime-local" class="form-control" />
+        <label asp-for="Input.PlannedEndUtc" class="form-label">@L["Ptw_PlannedEnd"] <span class="text-danger">*</span></label>
+        <input asp-for="Input.PlannedEndUtc" type="datetime-local" class="form-control @InvalidClass("Input.PlannedEndUtc")" required />
+        <span asp-validation-for="Input.PlannedEndUtc" class="invalid-feedback"></span>
       </div>
       <div class="col-12">
         <label asp-for="Input.WorkDescription" class="form-label">@L["Ptw_WorkDescription"]</label>
-        <textarea asp-for="Input.WorkDescription" rows="3" class="form-control"></textarea>
+        <textarea asp-for="Input.WorkDescription" rows="3" class="form-control @InvalidClass("Input.WorkDescription")"></textarea>
+        <span asp-validation-for="Input.WorkDescription" class="invalid-feedback"></span>
       </div>
     </div>
 
@@ -71,40 +104,49 @@
 
     <!-- HotWork (1) -->
     <div data-permit-subtype-panel="@((int)PermitType.HotWork)" class="mb-4">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_HotWork"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-fire text-danger me-1" aria-hidden="true"></i>@L["Ptw_Section_HotWork"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-6">
           <label asp-for="Input.IgnitionSource" class="form-label">@L["Ptw_IgnitionSource"]</label>
-          <input asp-for="Input.IgnitionSource" class="form-control" />
+          <input asp-for="Input.IgnitionSource" class="form-control @InvalidClass("Input.IgnitionSource")" />
+          <span asp-validation-for="Input.IgnitionSource" class="invalid-feedback"></span>
         </div>
         <div class="col-md-3">
           <label asp-for="Input.LelReadingPct" class="form-label">@L["Ptw_LelReadingPct"]</label>
-          <input asp-for="Input.LelReadingPct" type="number" step="0.01" class="form-control" />
+          <input asp-for="Input.LelReadingPct" type="number" step="0.01" class="form-control @InvalidClass("Input.LelReadingPct")" />
+          <span asp-validation-for="Input.LelReadingPct" class="invalid-feedback"></span>
         </div>
         <div class="col-md-3">
           <label asp-for="Input.PerimeterRadiusMeters" class="form-label">@L["Ptw_PerimeterRadiusMeters"]</label>
-          <input asp-for="Input.PerimeterRadiusMeters" type="number" step="0.1" class="form-control" />
+          <input asp-for="Input.PerimeterRadiusMeters" type="number" step="0.1" class="form-control @InvalidClass("Input.PerimeterRadiusMeters")" />
+          <span asp-validation-for="Input.PerimeterRadiusMeters" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6">
           <label asp-for="Input.FireWatchUserId" class="form-label">@L["Ptw_FireWatchUser"]</label>
-          <select asp-for="Input.FireWatchUserId" class="form-select">
+          <select asp-for="Input.FireWatchUserId" class="form-select @InvalidClass("Input.FireWatchUserId")">
             <option value="">--</option>
             @foreach (var u in Model.Users)
             {
               <option value="@u.Id">@u.DisplayName (@u.Email)</option>
             }
           </select>
+          <span asp-validation-for="Input.FireWatchUserId" class="invalid-feedback"></span>
         </div>
       </div>
     </div>
 
     <!-- ColdWork (2) -->
     <div data-permit-subtype-panel="@((int)PermitType.ColdWork)" class="mb-4 d-none">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_ColdWork"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-wrench-adjustable text-info me-1" aria-hidden="true"></i>@L["Ptw_Section_ColdWork"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-6">
           <label asp-for="Input.WorkCategory" class="form-label">@L["Ptw_WorkCategory"]</label>
-          <input asp-for="Input.WorkCategory" class="form-control" />
+          <input asp-for="Input.WorkCategory" class="form-control @InvalidClass("Input.WorkCategory")" />
+          <span asp-validation-for="Input.WorkCategory" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6 d-flex align-items-end">
           <div class="form-check">
@@ -114,55 +156,67 @@
         </div>
         <div class="col-12">
           <label asp-for="Input.ToolingSummary" class="form-label">@L["Ptw_ToolingSummary"]</label>
-          <input asp-for="Input.ToolingSummary" class="form-control" />
+          <input asp-for="Input.ToolingSummary" class="form-control @InvalidClass("Input.ToolingSummary")" />
+          <span asp-validation-for="Input.ToolingSummary" class="invalid-feedback"></span>
         </div>
       </div>
     </div>
 
     <!-- ConfinedSpace (3) -->
     <div data-permit-subtype-panel="@((int)PermitType.ConfinedSpace)" class="mb-4 d-none">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_ConfinedSpace"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-box-arrow-in-down text-warning me-1" aria-hidden="true"></i>@L["Ptw_Section_ConfinedSpace"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-4">
           <label asp-for="Input.EquipmentTag" class="form-label">@L["Ptw_EquipmentTag"]</label>
-          <input asp-for="Input.EquipmentTag" class="form-control" />
+          <input asp-for="Input.EquipmentTag" class="form-control @InvalidClass("Input.EquipmentTag")" />
+          <span asp-validation-for="Input.EquipmentTag" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.OxygenPct" class="form-label">@L["Ptw_OxygenPct"]</label>
-          <input asp-for="Input.OxygenPct" type="number" step="0.1" class="form-control" />
+          <input asp-for="Input.OxygenPct" type="number" step="0.1" class="form-control @InvalidClass("Input.OxygenPct")" />
+          <span asp-validation-for="Input.OxygenPct" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.H2sPpm" class="form-label">@L["Ptw_H2sPpm"]</label>
-          <input asp-for="Input.H2sPpm" type="number" step="0.1" class="form-control" />
+          <input asp-for="Input.H2sPpm" type="number" step="0.1" class="form-control @InvalidClass("Input.H2sPpm")" />
+          <span asp-validation-for="Input.H2sPpm" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6">
           <label asp-for="Input.StandbyAttendantUserId" class="form-label">@L["Ptw_StandbyAttendant"]</label>
-          <select asp-for="Input.StandbyAttendantUserId" class="form-select">
+          <select asp-for="Input.StandbyAttendantUserId" class="form-select @InvalidClass("Input.StandbyAttendantUserId")">
             <option value="">--</option>
             @foreach (var u in Model.Users)
             {
               <option value="@u.Id">@u.DisplayName (@u.Email)</option>
             }
           </select>
+          <span asp-validation-for="Input.StandbyAttendantUserId" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6">
           <label asp-for="Input.RescuePlanRef" class="form-label">@L["Ptw_RescuePlanRef"]</label>
-          <input asp-for="Input.RescuePlanRef" class="form-control" />
+          <input asp-for="Input.RescuePlanRef" class="form-control @InvalidClass("Input.RescuePlanRef")" />
+          <span asp-validation-for="Input.RescuePlanRef" class="invalid-feedback"></span>
         </div>
       </div>
     </div>
 
     <!-- Excavation (4) -->
     <div data-permit-subtype-panel="@((int)PermitType.Excavation)" class="mb-4 d-none">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_Excavation"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-cone-striped text-secondary me-1" aria-hidden="true"></i>@L["Ptw_Section_Excavation"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-4">
           <label asp-for="Input.MaxDepthMeters" class="form-label">@L["Ptw_MaxDepthMeters"]</label>
-          <input asp-for="Input.MaxDepthMeters" type="number" step="0.1" class="form-control" />
+          <input asp-for="Input.MaxDepthMeters" type="number" step="0.1" class="form-control @InvalidClass("Input.MaxDepthMeters")" />
+          <span asp-validation-for="Input.MaxDepthMeters" class="invalid-feedback"></span>
         </div>
         <div class="col-md-8">
           <label asp-for="Input.ShoringMethod" class="form-label">@L["Ptw_ShoringMethod"]</label>
-          <input asp-for="Input.ShoringMethod" class="form-control" />
+          <input asp-for="Input.ShoringMethod" class="form-control @InvalidClass("Input.ShoringMethod")" />
+          <span asp-validation-for="Input.ShoringMethod" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6">
           <div class="form-check">
@@ -181,19 +235,24 @@
 
     <!-- ElectricalLoto (5) -->
     <div data-permit-subtype-panel="@((int)PermitType.ElectricalLoto)" class="mb-4 d-none">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_ElectricalLoto"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-lightning-charge-fill text-primary me-1" aria-hidden="true"></i>@L["Ptw_Section_ElectricalLoto"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-4">
           <label asp-for="Input.VoltageLevel" class="form-label">@L["Ptw_VoltageLevel"]</label>
-          <input asp-for="Input.VoltageLevel" class="form-control" />
+          <input asp-for="Input.VoltageLevel" class="form-control @InvalidClass("Input.VoltageLevel")" />
+          <span asp-validation-for="Input.VoltageLevel" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.LotoTagCode" class="form-label">@L["Ptw_LotoTagCode"]</label>
-          <input asp-for="Input.LotoTagCode" class="form-control" />
+          <input asp-for="Input.LotoTagCode" class="form-control @InvalidClass("Input.LotoTagCode")" />
+          <span asp-validation-for="Input.LotoTagCode" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.QualificationCode" class="form-label">@L["Ptw_QualificationCode"]</label>
-          <input asp-for="Input.QualificationCode" class="form-control" />
+          <input asp-for="Input.QualificationCode" class="form-control @InvalidClass("Input.QualificationCode")" />
+          <span asp-validation-for="Input.QualificationCode" class="invalid-feedback"></span>
         </div>
         <div class="col-12">
           <div class="form-check">
@@ -206,43 +265,50 @@
 
     <!-- Radiography (6) -->
     <div data-permit-subtype-panel="@((int)PermitType.Radiography)" class="mb-4 d-none">
-      <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Section_Radiography"]</h2>
+      <h2 class="h6 text-uppercase text-body-secondary mb-3">
+        <i class="bi bi-radioactive text-warning me-1" aria-hidden="true"></i>@L["Ptw_Section_Radiography"]
+      </h2>
       <div class="row g-3">
         <div class="col-md-4">
           <label asp-for="Input.SourceType" class="form-label">@L["Ptw_SourceType"]</label>
-          <input asp-for="Input.SourceType" class="form-control" />
+          <input asp-for="Input.SourceType" class="form-control @InvalidClass("Input.SourceType")" />
+          <span asp-validation-for="Input.SourceType" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.ExclusionRadiusMeters" class="form-label">@L["Ptw_ExclusionRadiusMeters"]</label>
-          <input asp-for="Input.ExclusionRadiusMeters" type="number" step="0.5" class="form-control" />
+          <input asp-for="Input.ExclusionRadiusMeters" type="number" step="0.5" class="form-control @InvalidClass("Input.ExclusionRadiusMeters")" />
+          <span asp-validation-for="Input.ExclusionRadiusMeters" class="invalid-feedback"></span>
         </div>
         <div class="col-md-4">
           <label asp-for="Input.OffShiftWindow" class="form-label">@L["Ptw_OffShiftWindow"]</label>
-          <input asp-for="Input.OffShiftWindow" class="form-control" />
+          <input asp-for="Input.OffShiftWindow" class="form-control @InvalidClass("Input.OffShiftWindow")" />
+          <span asp-validation-for="Input.OffShiftWindow" class="invalid-feedback"></span>
         </div>
         <div class="col-md-6">
           <label asp-for="Input.RadiationOfficerUserId" class="form-label">@L["Ptw_RadiationOfficer"]</label>
-          <select asp-for="Input.RadiationOfficerUserId" class="form-select">
+          <select asp-for="Input.RadiationOfficerUserId" class="form-select @InvalidClass("Input.RadiationOfficerUserId")">
             <option value="">--</option>
             @foreach (var u in Model.Users)
             {
               <option value="@u.Id">@u.DisplayName (@u.Email)</option>
             }
           </select>
+          <span asp-validation-for="Input.RadiationOfficerUserId" class="invalid-feedback"></span>
         </div>
       </div>
     </div>
 
     <hr />
 
-    <h2 class="h6 text-uppercase text-muted mb-3">@L["Ptw_Certificates"]</h2>
+    <h2 class="h6 text-uppercase text-body-secondary mb-3">@L["Ptw_Certificates"]</h2>
     <div class="row g-2 mb-4">
       @foreach (var certType in Enum.GetValues<PermitCertificateType>())
       {
+        var isChecked = Model.Input.InitialCertificates.Contains(certType);
         <div class="col-6 col-md-4">
           <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="Input.InitialCertificates" value="@certType" id="cert_@certType" />
-            <label class="form-check-label" for="cert_@certType">@certType</label>
+            <input class="form-check-input" type="checkbox" name="Input.InitialCertificates" value="@certType" id="cert_@certType" checked="@isChecked" />
+            <label class="form-check-label" for="cert_@certType">@UiDisplayHelper.CertificateTypeLabel(L, certType)</label>
           </div>
         </div>
       }
@@ -250,15 +316,15 @@
 
     <div class="d-flex flex-wrap gap-2">
       <button type="submit" name="submitImmediately" value="false" class="btn btn-outline-primary">
-        <i class="bi bi-save me-1"></i>@L["Ptw_SaveDraft"]
+        <i class="bi bi-save me-1" aria-hidden="true"></i>@L["Ptw_SaveDraft"]
       </button>
       @if (CurrentUser.HasPermission(Permissions.PermitsSubmit))
       {
         <button type="submit" name="submitImmediately" value="true" class="btn btn-primary">
-          <i class="bi bi-send-check me-1"></i>@L["Ptw_SubmitNow"]
+          <i class="bi bi-send-check me-1" aria-hidden="true"></i>@L["Ptw_SubmitNow"]
         </button>
       }
-      <a asp-page="/Index" class="btn btn-link text-secondary">@L["Common_Cancel"]</a>
+      <a asp-page="/Index" class="btn btn-outline-secondary">@L["Common_Cancel"]</a>
     </div>
   </div>
 </form>

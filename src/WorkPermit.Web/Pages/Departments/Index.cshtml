@@ -4,15 +4,17 @@
     ViewData["Title"] = L["Nav_Departments"];
     ViewData["Breadcrumb"] = L["Nav_Departments"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_Departments"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_Departments"]</h1>
   @if (CurrentUser.HasPermission(Permissions.DepartmentsManage))
   {
-    <a asp-page="/Departments/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["Common_Create"]</a>
+    <a asp-page="/Departments/Edit" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>@L["Common_Create"]
+    </a>
   }
 </div>
 
-<div class="card shadow-sm">
+<div class="card">
   @if (Model.Items.Count == 0)
   {
     <partial name="_EmptyState" model="null" />
@@ -23,12 +25,12 @@
       <table class="table table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>Code</th>
-            <th>Name</th>
-            <th>Parent</th>
-            <th>Manager</th>
-            <th>Members</th>
-            <th>@L["Common_Actions"]</th>
+            <th>@L["Departments_Code"]</th>
+            <th>@L["Departments_Name"]</th>
+            <th>@L["Departments_Parent"]</th>
+            <th>@L["Departments_Manager"]</th>
+            <th>@L["Departments_Members"]</th>
+            <th class="text-end">@L["Common_Actions"]</th>
           </tr>
         </thead>
         <tbody>
@@ -36,18 +38,20 @@
           {
             <tr>
               <td><code>@item.Code</code></td>
-              <td>@item.Name</td>
+              <td class="fw-medium">@item.Name</td>
               <td>@(item.ParentDepartmentName ?? "-")</td>
               <td>@(item.ManagerDisplayName ?? "-")</td>
               <td><span class="badge text-bg-secondary">@item.MemberCount</span></td>
-              <td class="d-flex gap-1">
-                <a asp-page="/Departments/Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
-                @if (CurrentUser.HasPermission(Permissions.DepartmentsManage))
-                {
-                  <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id">
-                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Delete"]</button>
-                  </form>
-                }
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <a asp-page="/Departments/Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
+                  @if (CurrentUser.HasPermission(Permissions.DepartmentsManage))
+                  {
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Delete"]</button>
+                    </form>
+                  }
+                </div>
               </td>
             </tr>
           }

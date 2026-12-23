@@ -1,20 +1,45 @@
-@model (int Page, int TotalPages, string BaseUrl)
+@using Microsoft.AspNetCore.WebUtilities
+@model (int Page, int TotalPages, int TotalCount)
 @if (Model.TotalPages > 1)
 {
-  <nav aria-label="Pagination">
-    <ul class="pagination pagination-sm justify-content-end mb-0">
-      <li class="page-item @(Model.Page <= 1 ? "disabled" : string.Empty)">
-        <a class="page-link" href="@Model.BaseUrl&page=@(Model.Page - 1)">&laquo;</a>
-      </li>
-      @for (var i = Math.Max(1, Model.Page - 2); i <= Math.Min(Model.TotalPages, Model.Page + 2); i++)
+  string PageUrl(int pageNum)
+  {
+    var query = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+    foreach (var kvp in Context.Request.Query)
+    {
+      if (!kvp.Key.Equals("pageNumber", StringComparison.OrdinalIgnoreCase) &&
+          !kvp.Key.Equals("page", StringComparison.OrdinalIgnoreCase))
       {
-        <li class="page-item @(i == Model.Page ? "active" : string.Empty)">
-          <a class="page-link" href="@Model.BaseUrl&page=@i">@i</a>
-        </li>
+        query[kvp.Key] = kvp.Value.ToString();
       }
-      <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : string.Empty)">
-        <a class="page-link" href="@Model.BaseUrl&page=@(Model.Page + 1)">&raquo;</a>
-      </li>
-    </ul>
-  </nav>
+    }
+    query["pageNumber"] = pageNum.ToString();
+    return QueryHelpers.AddQueryString(Context.Request.Path.Value ?? "/", query);
+  }
+
+  <div class="card-footer bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
+    <small class="text-body-secondary">
+      @L["Pagination_Summary", Model.Page, Model.TotalPages, Model.TotalCount]
+    </small>
+    <nav aria-label="@L["Pagination_Label"]">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : string.Empty)">
+          <a class="page-link" href="@PageUrl(Model.Page - 1)" aria-label="@L["Pagination_Previous"]">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        @for (var i = Math.Max(1, Model.Page - 2); i <= Math.Min(Model.TotalPages, Model.Page + 2); i++)
+        {
+          <li class="page-item @(i == Model.Page ? "active" : string.Empty)">
+            <a class="page-link" href="@PageUrl(i)" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+          </li>
+        }
+        <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : string.Empty)">
+          <a class="page-link" href="@PageUrl(Model.Page + 1)" aria-label="@L["Pagination_Next"]">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 }

@@ -4,38 +4,47 @@
     ViewData["Title"] = L["Nav_EmailTemplates"];
     ViewData["Breadcrumb"] = L["Nav_EmailTemplates"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_EmailTemplates"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_EmailTemplates"]</h1>
   @if (CurrentUser.HasPermission(Permissions.EmailTemplatesManage))
   {
-    <a asp-page="/EmailTemplates/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["Common_Create"]</a>
+    <a asp-page="/EmailTemplates/Edit" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>@L["Common_Create"]
+    </a>
   }
 </div>
 
-<div class="card shadow-sm">
-  <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Lang</th>
-          <th>Name</th>
-          <th>@L["Common_Actions"]</th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach (var item in Model.Items)
-        {
+<div class="card">
+  @if (Model.Items.Count == 0)
+  {
+    <partial name="_EmptyState" model="null" />
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
           <tr>
-            <td><code>@item.Code</code></td>
-            <td><span class="badge text-bg-secondary">@item.Language</span></td>
-            <td>@item.Name</td>
-            <td>
-              <a asp-page="/EmailTemplates/Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
-            </td>
+            <th>@L["EmailTemplates_Code"]</th>
+            <th>@L["EmailTemplates_Lang"]</th>
+            <th>@L["EmailTemplates_Name"]</th>
+            <th class="text-end">@L["Common_Actions"]</th>
           </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          @foreach (var item in Model.Items)
+          {
+            <tr>
+              <td><code>@item.Code</code></td>
+              <td><span class="badge text-bg-secondary">@item.Language</span></td>
+              <td class="fw-medium">@item.Name</td>
+              <td class="text-end">
+                <a asp-page="/EmailTemplates/Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>

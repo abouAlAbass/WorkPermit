@@ -4,38 +4,50 @@
     ViewData["Title"] = L["Nav_Logs"];
     ViewData["Breadcrumb"] = L["Nav_Logs"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_Logs"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_Logs"]</h1>
   @if (CurrentUser.HasPermission(Permissions.AuditLogsRead))
   {
-    <a asp-page="/Logs/Audit" class="btn btn-outline-primary btn-sm">Audit trail</a>
+    <a asp-page="/Logs/Audit" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-clock-history me-1" aria-hidden="true"></i>@L["Logs_AuditTrail"]
+    </a>
   }
 </div>
 
-<form method="get" class="row g-2 mb-3">
-  <div class="col-md-2">
-    <select name="level" class="form-select form-select-sm">
-      <option value="">-- Level --</option>
-      <option value="Information" selected="@(Model.Level == "Information")">Information</option>
-      <option value="Warning" selected="@(Model.Level == "Warning")">Warning</option>
-      <option value="Error" selected="@(Model.Level == "Error")">Error</option>
-    </select>
-  </div>
-  <div class="col-md-3">
-    <input type="text" name="requestName" value="@Model.RequestName" class="form-control form-control-sm" placeholder="Request" />
-  </div>
-  <div class="col-md-3">
-    <input type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="CorrelationId" />
-  </div>
-  <div class="col-md-2">
-    <input type="text" name="userId" value="@Model.UserId" class="form-control form-control-sm" placeholder="UserId" />
-  </div>
-  <div class="col-auto">
-    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+<form method="get" class="card mb-4">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-2">
+        <label class="form-label small" for="logLevel">@L["Logs_Level"]</label>
+        <select id="logLevel" name="level" class="form-select form-select-sm">
+          <option value="">-- @L["Logs_Level"] --</option>
+          <option value="Information" selected="@(Model.Level == "Information")">Information</option>
+          <option value="Warning" selected="@(Model.Level == "Warning")">Warning</option>
+          <option value="Error" selected="@(Model.Level == "Error")">Error</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small" for="logRequest">@L["Logs_Request"]</label>
+        <input id="logRequest" type="text" name="requestName" value="@Model.RequestName" class="form-control form-control-sm" placeholder="@L["Logs_Request"]" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small" for="logCorr">@L["Logs_CorrelationId"]</label>
+        <input id="logCorr" type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="@L["Logs_CorrelationId"]" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small" for="logUser">@L["Logs_User"]</label>
+        <input id="logUser" type="text" name="userId" value="@Model.UserId" class="form-control form-control-sm" placeholder="@L["Logs_User"]" />
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>@L["Common_Search"]
+        </button>
+      </div>
+    </div>
   </div>
 </form>
 
-<div class="card shadow-sm">
+<div class="card">
   @if (Model.Entries.Items.Count == 0)
   {
     <partial name="_EmptyState" model="null" />
@@ -46,12 +58,12 @@
       <table class="table table-sm table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>UTC</th>
-            <th>Level</th>
-            <th>Request</th>
-            <th>Outcome</th>
-            <th>CorrelationId</th>
-            <th>Duration</th>
+            <th>@L["Logs_Utc"]</th>
+            <th>@L["Logs_Level"]</th>
+            <th>@L["Logs_Request"]</th>
+            <th>@L["Logs_Outcome"]</th>
+            <th>@L["Logs_CorrelationId"]</th>
+            <th>@L["Logs_Duration"]</th>
           </tr>
         </thead>
         <tbody>
@@ -65,18 +77,19 @@
                 @if (!string.IsNullOrWhiteSpace(entry.ExceptionDetail))
                 {
                   <details class="small text-danger mt-1">
-                    <summary>Exception</summary>
+                    <summary>@L["Logs_Exception"]</summary>
                     <pre class="mb-0 small">@entry.ExceptionDetail</pre>
                   </details>
                 }
               </td>
               <td>@(entry.Outcome ?? "-")</td>
               <td><code>@(entry.CorrelationId ?? "-")</code></td>
-              <td>@(entry.DurationMs.HasValue ? $"{entry.DurationMs} ms" : "-")</td>
+              <td class="text-nowrap">@(entry.DurationMs.HasValue ? $"{entry.DurationMs} ms" : "-")</td>
             </tr>
           }
         </tbody>
       </table>
     </div>
+    <partial name="_Pagination" model="(Model.Entries.Page, Model.Entries.TotalPages, Model.Entries.TotalCount)" />
   }
 </div>

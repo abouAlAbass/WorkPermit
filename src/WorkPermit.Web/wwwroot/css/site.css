@@ -1,5 +1,22 @@
 /* WorkPermit Layout & Component Styles (Zero inline styles, strict CSP compliant) */
 
+.wp-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background-color: var(--bs-primary);
+  color: var(--wp-primary-contrast, #ffffff);
+  border-radius: var(--wp-btn-sm-radius);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.wp-skip-link:focus {
+  top: 0.75rem;
+}
+
 .wp-shell {
   min-height: 100vh;
   display: flex;
@@ -9,21 +26,44 @@
   width: var(--wp-sidebar-width);
   background-color: var(--wp-sidebar-bg);
   color: var(--wp-sidebar-color);
-  border-right: 1px solid var(--bs-border-color);
+  border-right: 1px solid var(--wp-sidebar-border, var(--bs-border-color));
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
-.wp-sidebar .nav-link {
-  color: inherit;
-  border-radius: var(--bs-border-radius-sm);
-  padding: 0.55rem 0.85rem;
-  opacity: 0.85;
+.wp-nav-section {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wp-sidebar-muted, var(--bs-secondary-color));
+  padding: 0.75rem 0.75rem 0.25rem;
 }
 
-.wp-sidebar .nav-link:hover,
-.wp-sidebar .nav-link.active {
-  opacity: 1;
-  background-color: rgba(var(--bs-primary-rgb), 0.14);
+.wp-sidebar-nav .nav-link {
+  color: var(--wp-sidebar-color);
+  border-radius: var(--wp-btn-sm-radius);
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.925rem;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.wp-sidebar-nav .nav-link:hover {
+  background-color: var(--wp-sidebar-hover-bg);
+  color: var(--wp-sidebar-color);
+}
+
+.wp-sidebar-nav .nav-link.active {
+  background-color: var(--wp-sidebar-active-bg);
+  color: var(--wp-sidebar-active-color);
+  border-left-color: var(--wp-sidebar-accent);
   font-weight: 600;
 }
 
@@ -38,6 +78,10 @@
   height: var(--wp-topbar-height);
   background-color: var(--wp-topbar-bg);
   border-bottom: 1px solid var(--bs-border-color);
+  box-shadow: var(--wp-topbar-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
 }
 
 .wp-content {
@@ -57,14 +101,137 @@
   max-width: 26rem;
 }
 
-/* htmx indicator rules (includeIndicatorStyles: false for strict CSP) */
-.htmx-indicator {
-  opacity: 0;
-  transition: opacity 200ms ease-in;
-  pointer-events: none;
+/* KPI Cards */
+.wp-kpi-card {
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
-.htmx-request .htmx-indicator,
-.htmx-request.htmx-indicator {
-  opacity: 1;
+.wp-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bs-box-shadow);
+}
+
+.wp-kpi-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Selectable Cards (Settings Themes, Brand Colors, Permit Types) */
+.wp-selectable-card {
+  display: block;
+  cursor: pointer;
+  border: 1.5px solid var(--bs-border-color);
+  border-radius: var(--wp-card-radius);
+  background-color: var(--wp-surface-bg);
+  padding: 0.75rem;
+  height: 100%;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.wp-selectable-card:hover {
+  border-color: var(--bs-primary);
+  background-color: var(--wp-hover-bg);
+}
+
+.wp-selectable-input:checked + .wp-selectable-card {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.wp-selectable-input:focus-visible + .wp-selectable-card {
+  outline: 2px solid var(--wp-focus-border-color, var(--bs-primary));
+  outline-offset: 2px;
+}
+
+.wp-muted-section {
+  opacity: 0.55;
+  transition: opacity 160ms ease;
+}
+
+/* Permit Workflow Stepper */
+.wp-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wp-step {
+  flex: 1 1 8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--wp-btn-radius);
+  border: 1px solid var(--bs-border-color);
+  background-color: var(--wp-surface-subtle-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.wp-step-done {
+  border-color: rgba(var(--bs-success-rgb), 0.4);
+  background-color: rgba(var(--bs-success-rgb), 0.1);
+  color: var(--bs-body-color);
+}
+
+.wp-step-active {
+  border-color: var(--bs-primary);
+  background-color: rgba(var(--bs-primary-rgb), 0.12);
+  color: var(--bs-body-color);
+  font-weight: 700;
+}
+
+.wp-step-rejected {
+  border-color: rgba(var(--bs-danger-rgb), 0.5);
+  background-color: rgba(var(--bs-danger-rgb), 0.12);
+  color: var(--bs-danger);
+  font-weight: 700;
+}
+
+/* Vertical Audit Timeline */
+.wp-timeline {
+  list-style: none;
+  padding: 0 0 0 1.25rem;
+  margin: 0;
+  position: relative;
+}
+
+.wp-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.4rem;
+  width: 2px;
+  background-color: var(--bs-border-color);
+}
+
+.wp-timeline-item {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.wp-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.wp-timeline-dot {
+  position: absolute;
+  left: -1.12rem;
+  top: 0.28rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--bs-primary);
+  border: 2px solid var(--wp-surface-bg);
 }

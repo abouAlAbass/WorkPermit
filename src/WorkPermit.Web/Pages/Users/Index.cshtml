@@ -4,31 +4,41 @@
     ViewData["Title"] = L["Nav_Users"];
     ViewData["Breadcrumb"] = L["Nav_Users"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_Users"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_Users"]</h1>
   @if (CurrentUser.HasPermission(Permissions.UsersCreate))
   {
-    <a asp-page="/Users/Edit" class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>@L["Common_Create"]</a>
+    <a asp-page="/Users/Edit" class="btn btn-primary btn-sm">
+      <i class="bi bi-person-plus me-1" aria-hidden="true"></i>@L["Common_Create"]
+    </a>
   }
 </div>
 
-<form method="get" class="row g-2 mb-3">
-  <div class="col-md-4">
-    <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Common_Search"]" />
-  </div>
-  <div class="col-md-2">
-    <select name="isActive" class="form-select form-select-sm">
-      <option value="">-- @L["Common_Status"] --</option>
-      <option value="true" selected="@(Model.IsActive == true)">@L["Common_Active"]</option>
-      <option value="false" selected="@(Model.IsActive == false)">@L["Common_Inactive"]</option>
-    </select>
-  </div>
-  <div class="col-auto">
-    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+<form method="get" class="card mb-4">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small" for="userSearch">@L["Common_Search"]</label>
+        <input id="userSearch" type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Common_Search"]" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small" for="userActiveFilter">@L["Common_Status"]</label>
+        <select id="userActiveFilter" name="isActive" class="form-select form-select-sm">
+          <option value="">-- @L["Common_Status"] --</option>
+          <option value="true" selected="@(Model.IsActive == true)">@L["Common_Active"]</option>
+          <option value="false" selected="@(Model.IsActive == false)">@L["Common_Inactive"]</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>@L["Common_Search"]
+        </button>
+      </div>
+    </div>
   </div>
 </form>
 
-<div class="card shadow-sm">
+<div class="card">
   @if (Model.Users.Items.Count == 0)
   {
     <partial name="_EmptyState" model="null" />
@@ -39,19 +49,19 @@
       <table class="table table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Email</th>
+            <th>@L["Users_Name"]</th>
+            <th>@L["Users_Email"]</th>
             <th>@L["Nav_Departments"]</th>
             <th>@L["Nav_Roles"]</th>
             <th>@L["Common_Status"]</th>
-            <th>@L["Common_Actions"]</th>
+            <th class="text-end">@L["Common_Actions"]</th>
           </tr>
         </thead>
         <tbody>
           @foreach (var user in Model.Users.Items)
           {
             <tr>
-              <td>@user.DisplayName</td>
+              <td class="fw-medium">@user.DisplayName</td>
               <td>@user.Email</td>
               <td>@(user.DepartmentName ?? "-")</td>
               <td>
@@ -66,30 +76,33 @@
                 </span>
                 @if (user.IsLockedOut)
                 {
-                  <span class="badge text-bg-danger ms-1">Locked</span>
+                  <span class="badge text-bg-danger ms-1">@L["Users_Locked"]</span>
                 }
               </td>
-              <td class="d-flex gap-1">
-                <a asp-page="/Users/Edit" asp-route-id="@user.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
-                @if (CurrentUser.HasPermission(Permissions.UsersUpdate))
-                {
-                  <form method="post" asp-page-handler="ToggleActive" asp-route-id="@user.Id" asp-route-activate="@(!user.IsActive)">
-                    <button type="submit" class="btn btn-outline-secondary btn-sm">
-                      @(user.IsActive ? L["Common_Inactive"] : L["Common_Active"])
-                    </button>
-                  </form>
-                  @if (user.IsLockedOut)
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <a asp-page="/Users/Edit" asp-route-id="@user.Id" class="btn btn-outline-primary btn-sm">@L["Common_Edit"]</a>
+                  @if (CurrentUser.HasPermission(Permissions.UsersUpdate))
                   {
-                    <form method="post" asp-page-handler="Unlock" asp-route-id="@user.Id">
-                      <button type="submit" class="btn btn-outline-warning btn-sm">Unlock</button>
+                    <form method="post" asp-page-handler="ToggleActive" asp-route-id="@user.Id" asp-route-activate="@(!user.IsActive)">
+                      <button type="submit" class="btn btn-outline-secondary btn-sm">
+                        @(user.IsActive ? L["Common_Inactive"] : L["Common_Active"])
+                      </button>
                     </form>
+                    @if (user.IsLockedOut)
+                    {
+                      <form method="post" asp-page-handler="Unlock" asp-route-id="@user.Id">
+                        <button type="submit" class="btn btn-outline-warning btn-sm">@L["Users_Unlock"]</button>
+                      </form>
+                    }
                   }
-                }
+                </div>
               </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
+    <partial name="_Pagination" model="(Model.Users.Page, Model.Users.TotalPages, Model.Users.TotalCount)" />
   }
 </div>

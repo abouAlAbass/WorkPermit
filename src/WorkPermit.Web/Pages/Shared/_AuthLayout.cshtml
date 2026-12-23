@@ -14,9 +14,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="htmx-config" content='{"includeIndicatorStyles":false}' />
   <meta name="request-verification-token" content="@csrfToken" />
   <title>@title - @L["AppTitle"]</title>
+  <script src="~/js/theme-init.js" asp-append-version="true"></script>
   <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="~/css/themes.css" asp-append-version="true" />
@@ -26,35 +26,35 @@
   <main class="wp-auth-wrapper">
     <div class="wp-auth-card card shadow-sm">
       <div class="card-body p-4">
-        <div class="d-flex justify-content-end mb-2">
+        <div class="d-flex justify-content-end gap-2 mb-2">
           <div class="dropdown">
             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["Language_Label"]">
-              <i class="bi bi-translate me-1"></i>@currentLang
+              <i class="bi bi-translate me-1" aria-hidden="true"></i>@currentLang
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li>
                 <form method="post" asp-page="/Settings/Culture">
                   <input type="hidden" name="culture" value="fr-FR" />
                   <input type="hidden" name="returnUrl" value="@currentUrl" />
-                  <button type="submit" class="dropdown-item @(currentLang == "FR" ? "active" : "")">@L["Language_French"]</button>
+                  <button type="submit" class="dropdown-item @(currentLang == "FR" ? "active" : string.Empty)">@L["Language_French"]</button>
                 </form>
               </li>
               <li>
                 <form method="post" asp-page="/Settings/Culture">
                   <input type="hidden" name="culture" value="en-US" />
                   <input type="hidden" name="returnUrl" value="@currentUrl" />
-                  <button type="submit" class="dropdown-item @(currentLang == "EN" ? "active" : "")">@L["Language_English"]</button>
+                  <button type="submit" class="dropdown-item @(currentLang == "EN" ? "active" : string.Empty)">@L["Language_English"]</button>
                 </form>
               </li>
             </ul>
           </div>
+          <partial name="_ThemeMenu" />
         </div>
         @RenderBody()
       </div>
     </div>
   </main>
   <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="~/lib/htmx/htmx.min.js"></script>
   <script src="~/js/app.js" asp-append-version="true"></script>
 </body>
 </html>

@@ -4,29 +4,37 @@
     ViewData["Title"] = L["Nav_EmailQueue"];
     ViewData["Breadcrumb"] = L["Nav_EmailQueue"];
 }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">@L["Nav_EmailQueue"]</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">@L["Nav_EmailQueue"]</h1>
 </div>
 
-<form method="get" class="row g-2 mb-3">
-  <div class="col-md-4">
-    <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Common_Search"]" />
-  </div>
-  <div class="col-md-3">
-    <select name="status" class="form-select form-select-sm">
-      <option value="">-- @L["Common_Status"] --</option>
-      @foreach (var st in Enum.GetValues<EmailOutboxStatus>())
-      {
-        <option value="@st" selected="@(Model.Status == st)">@st</option>
-      }
-    </select>
-  </div>
-  <div class="col-auto">
-    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+<form method="get" class="card mb-4">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small" for="emailSearch">@L["Common_Search"]</label>
+        <input id="emailSearch" type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Common_Search"]" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small" for="emailStatus">@L["Common_Status"]</label>
+        <select id="emailStatus" name="status" class="form-select form-select-sm">
+          <option value="">-- @L["Common_Status"] --</option>
+          @foreach (var st in Enum.GetValues<EmailOutboxStatus>())
+          {
+            <option value="@st" selected="@(Model.Status == st)">@UiDisplayHelper.EmailStatusLabel(L, st)</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>@L["Common_Search"]
+        </button>
+      </div>
+    </div>
   </div>
 </form>
 
-<div class="card shadow-sm">
+<div class="card">
   @if (Model.Items.Items.Count == 0)
   {
     <partial name="_EmptyState" model="null" />
@@ -37,11 +45,11 @@
       <table class="table table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>Recipient</th>
-            <th>Subject</th>
+            <th>@L["EmailQueue_Recipient"]</th>
+            <th>@L["EmailQueue_Subject"]</th>
             <th>@L["Common_Status"]</th>
-            <th>Attempts</th>
-            <th>@L["Common_Actions"]</th>
+            <th>@L["EmailQueue_Attempts"]</th>
+            <th class="text-end">@L["Common_Actions"]</th>
           </tr>
         </thead>
         <tbody>
@@ -56,26 +64,33 @@
                   <small class="text-danger">@item.LastError</small>
                 }
               </td>
-              <td><span class="badge text-bg-secondary">@item.Status</span></td>
+              <td>
+                <span class="badge @UiDisplayHelper.EmailStatusBadgeClass(item.Status)">
+                  @UiDisplayHelper.EmailStatusLabel(L, item.Status)
+                </span>
+              </td>
               <td>@item.AttemptCount / @item.MaxAttempts</td>
-              <td class="d-flex gap-1">
-                @if (item.Status is EmailOutboxStatus.Failed or EmailOutboxStatus.Cancelled)
-                {
-                  <form method="post" asp-page-handler="Retry" asp-route-id="@item.Id">
-                    <button type="submit" class="btn btn-outline-primary btn-sm">Retry</button>
-                  </form>
-                }
-                @if (item.Status is EmailOutboxStatus.Pending or EmailOutboxStatus.Failed)
-                {
-                  <form method="post" asp-page-handler="Cancel" asp-route-id="@item.Id">
-                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Cancel"]</button>
-                  </form>
-                }
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  @if (item.Status is EmailOutboxStatus.Failed or EmailOutboxStatus.Cancelled)
+                  {
+                    <form method="post" asp-page-handler="Retry" asp-route-id="@item.Id">
+                      <button type="submit" class="btn btn-outline-primary btn-sm">@L["EmailQueue_Retry"]</button>
+                    </form>
+                  }
+                  @if (item.Status is EmailOutboxStatus.Pending or EmailOutboxStatus.Failed)
+                  {
+                    <form method="post" asp-page-handler="Cancel" asp-route-id="@item.Id">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Cancel"]</button>
+                    </form>
+                  }
+                </div>
               </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
+    <partial name="_Pagination" model="(Model.Items.Page, Model.Items.TotalPages, Model.Items.TotalCount)" />
   }
 </div>
