@@ -25,6 +25,9 @@
   <data name="Nav_Profile" xml:space="preserve"><value>Mon profil</value></data>
   <data name="Nav_ChangePassword" xml:space="preserve"><value>Changer le mot de passe</value></data>
   <data name="Nav_Logout" xml:space="preserve"><value>Déconnexion</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Langue</value></data>
+  <data name="Language_French" xml:space="preserve"><value>Français</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
   <data name="Theme_Label" xml:space="preserve"><value>Thème</value></data>
   <data name="Theme_System" xml:space="preserve"><value>Système</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>

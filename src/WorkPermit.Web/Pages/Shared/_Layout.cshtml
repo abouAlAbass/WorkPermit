@@ -3,9 +3,11 @@
     var csrfToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
     var title = ViewData["Title"] as string ?? L["AppTitle"].Value;
     var isAuthenticated = CurrentUser.IsAuthenticated;
+    var currentLang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToUpperInvariant();
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 <!DOCTYPE html>
-<html lang="fr"
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
       data-bs-theme="@theme.DataBsTheme"
       data-theme-mode="@theme.DataThemeMode"
       data-brand-color="@theme.BrandColorKey"
@@ -98,6 +100,27 @@
               <span id="wp-notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger d-none">0</span>
             </a>
           }
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["Language_Label"]">
+              <i class="bi bi-translate me-1"></i>@currentLang
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <form method="post" asp-page="/Settings/Culture">
+                  <input type="hidden" name="culture" value="fr-FR" />
+                  <input type="hidden" name="returnUrl" value="@currentUrl" />
+                  <button type="submit" class="dropdown-item @(currentLang == "FR" ? "active" : "")">@L["Language_French"]</button>
+                </form>
+              </li>
+              <li>
+                <form method="post" asp-page="/Settings/Culture">
+                  <input type="hidden" name="culture" value="en-US" />
+                  <input type="hidden" name="returnUrl" value="@currentUrl" />
+                  <button type="submit" class="dropdown-item @(currentLang == "EN" ? "active" : "")">@L["Language_English"]</button>
+                </form>
+              </li>
+            </ul>
+          </div>
           <div class="dropdown">
             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["Theme_Label"]">
               <i class="bi bi-palette"></i>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>WorkPermit</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Tableau de bord</value></data>
+  <data name="Nav_Users" xml:space="preserve"><value>Utilisateurs</value></data>
+  <data name="Nav_Departments" xml:space="preserve"><value>Départements</value></data>
+  <data name="Nav_Roles" xml:space="preserve"><value>Rôles &amp; permissions</value></data>
+  <data name="Nav_EmailTemplates" xml:space="preserve"><value>Modèles d'e-mail</value></data>
+  <data name="Nav_EmailQueue" xml:space="preserve"><value>File d'e-mails</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Nav_Logs" xml:space="preserve"><value>Journaux &amp; Audit</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Mon profil</value></data>
+  <data name="Nav_ChangePassword" xml:space="preserve"><value>Changer le mot de passe</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Déconnexion</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Langue</value></data>
+  <data name="Language_French" xml:space="preserve"><value>Français</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Theme_Label" xml:space="preserve"><value>Thème</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Système</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Theme_CorporateBlue" xml:space="preserve"><value>Bleu entreprise</value></data>
+  <data name="Theme_EmeraldSlate" xml:space="preserve"><value>Émeraude ardoise</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Connectez-vous à votre espace WorkPermit</value></data>
+  <data name="Auth_EmailOrUserName" xml:space="preserve"><value>Adresse e-mail ou identifiant</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Auth_RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
+  <data name="Auth_SignInButton" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Auth_ForgotPasswordLink" xml:space="preserve"><value>Mot de passe oublié ?</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>Identifiants invalides.</value></data>
+  <data name="Auth_LockedOut" xml:space="preserve"><value>Votre compte est temporairement verrouillé suite à plusieurs tentatives infructueuses.</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Accès refusé</value></data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve"><value>Vous ne disposez pas des permissions nécessaires pour accéder à cette ressource.</value></data>
+  <data name="Auth_ChangePasswordTitle" xml:space="preserve"><value>Changer le mot de passe</value></data>
+  <data name="Auth_MustChangePasswordNotice" xml:space="preserve"><value>Vous devez modifier votre mot de passe avant de continuer.</value></data>
+  <data name="Auth_CurrentPassword" xml:space="preserve"><value>Mot de passe actuel</value></data>
+  <data name="Auth_NewPassword" xml:space="preserve"><value>Nouveau mot de passe</value></data>
+  <data name="Auth_ConfirmPassword" xml:space="preserve"><value>Confirmer le nouveau mot de passe</value></data>
+  <data name="Auth_PasswordChangedSuccess" xml:space="preserve"><value>Votre mot de passe a été modifié avec succès.</value></data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve"><value>Mot de passe oublié</value></data>
+  <data name="Auth_ForgotPasswordSent" xml:space="preserve"><value>Si un compte local correspond à cette adresse, un lien de réinitialisation a été envoyé.</value></data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve"><value>Réinitialiser le mot de passe</value></data>
+  <data name="Auth_ResetPasswordSuccess" xml:space="preserve"><value>Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.</value></data>
+  <data name="Auth_AdResetUnsupported" xml:space="preserve"><value>La réinitialisation locale du mot de passe est désactivée pour les comptes Active Directory. Veuillez utiliser les outils de votre domaine.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>Mon profil</value></data>
+  <data name="Profile_FirstName" xml:space="preserve"><value>Prénom</value></data>
+  <data name="Profile_LastName" xml:space="preserve"><value>Nom</value></data>
+  <data name="Profile_PhoneNumber" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="Profile_UpdatedSuccess" xml:space="preserve"><value>Votre profil a été mis à jour.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Paramètres de l'organisation</value></data>
+  <data name="Settings_DefaultTheme" xml:space="preserve"><value>Thème par défaut</value></data>
+  <data name="Settings_BrandColor" xml:space="preserve"><value>Couleur principale de l'organisation (WCAG 2.1 AA)</value></data>
+  <data name="Settings_SavedSuccess" xml:space="preserve"><value>Les paramètres de l'organisation ont été enregistrés.</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Créer</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>Statut</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>Actif</value></data>
+  <data name="Common_Inactive" xml:space="preserve"><value>Inactif</value></data>
+  <data name="Common_EmptyState" xml:space="preserve"><value>Aucun élément à afficher.</value></data>
+  <data name="Common_BackToHome" xml:space="preserve"><value>Retour à l'accueil</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Une erreur est survenue</value></data>
+  <data name="Error_Description" xml:space="preserve"><value>Une erreur inattendue s'est produite lors du traitement de votre demande. Communiquez l'identifiant ci-dessous au support technique.</value></data>
+  <data name="Error_CorrelationId" xml:space="preserve"><value>Identifiant de corrélation</value></data>
+  <data name="Ptw_RequestorDashboardTitle" xml:space="preserve"><value>Tableau de bord Demandeur</value></data>
+  <data name="Ptw_AdminDashboardTitle" xml:space="preserve"><value>Tableau de bord Administration PTW</value></data>
+  <data name="Ptw_CreateTitle" xml:space="preserve"><value>Créer un permis de travail</value></data>
+  <data name="Ptw_NewPermit" xml:space="preserve"><value>Nouveau permis</value></data>
+  <data name="Ptw_Details" xml:space="preserve"><value>Détails</value></data>
+  <data name="Ptw_Status_Draft" xml:space="preserve"><value>Brouillons</value></data>
+  <data name="Ptw_Status_Submitted" xml:space="preserve"><value>Soumis</value></data>
+  <data name="Ptw_Status_Approved" xml:space="preserve"><value>Approuvés</value></data>
+  <data name="Ptw_Status_Rejected" xml:space="preserve"><value>Rejetés</value></data>
+  <data name="Ptw_TotalPermits" xml:space="preserve"><value>Total permis</value></data>
+  <data name="Ptw_ValidationQueue" xml:space="preserve"><value>File de validation</value></data>
+  <data name="Ptw_SearchPlaceholder" xml:space="preserve"><value>N° permis, titre ou lieu...</value></data>
+  <data name="Ptw_PermitType" xml:space="preserve"><value>Type de permis</value></data>
+  <data name="Ptw_AllTypes" xml:space="preserve"><value>Tous les types</value></data>
+  <data name="Ptw_AllStatuses" xml:space="preserve"><value>Tous les statuts</value></data>
+  <data name="Ptw_AllDepartments" xml:space="preserve"><value>Tous les départements</value></data>
+  <data name="Ptw_OnlyMyPermits" xml:space="preserve"><value>Uniquement mes demandes</value></data>
+  <data name="Ptw_Filter" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="Ptw_PermitNumber" xml:space="preserve"><value>N° Permis</value></data>
+  <data name="Ptw_Title" xml:space="preserve"><value>Intitulé</value></data>
+  <data name="Ptw_Location" xml:space="preserve"><value>Localisation / Unité</value></data>
+  <data name="Ptw_Department" xml:space="preserve"><value>Département</value></data>
+  <data name="Ptw_Requestor" xml:space="preserve"><value>Demandeur</value></data>
+  <data name="Ptw_AtexZone" xml:space="preserve"><value>Zone ATEX</value></data>
+  <data name="Ptw_PlannedWindow" xml:space="preserve"><value>Fenêtre planifiée (UTC)</value></data>
+  <data name="Ptw_PlannedStart" xml:space="preserve"><value>Début prévu (UTC)</value></data>
+  <data name="Ptw_PlannedEnd" xml:space="preserve"><value>Fin prévue (UTC)</value></data>
+  <data name="Ptw_WorkDescription" xml:space="preserve"><value>Description des travaux</value></data>
+  <data name="Ptw_GeneralInformation" xml:space="preserve"><value>Informations générales</value></data>
+  <data name="Ptw_TechnicalControls" xml:space="preserve"><value>Paramètres techniques &amp; sécurité</value></data>
+  <data name="Ptw_Section_HotWork" xml:space="preserve"><value>Travaux par points chauds (Hot Work)</value></data>
+  <data name="Ptw_IgnitionSource" xml:space="preserve"><value>Source d'ignition</value></data>
+  <data name="Ptw_LelReadingPct" xml:space="preserve"><value>Relevé LIE (% LEL)</value></data>
+  <data name="Ptw_FireWatchUser" xml:space="preserve"><value>Surveillant incendie</value></data>
+  <data name="Ptw_PerimeterRadiusMeters" xml:space="preserve"><value>Rayon de sécurité (m)</value></data>
+  <data name="Ptw_Section_ColdWork" xml:space="preserve"><value>Travaux à froid (Cold Work)</value></data>
+  <data name="Ptw_WorkCategory" xml:space="preserve"><value>Catégorie de travaux</value></data>
+  <data name="Ptw_HasResidualHydrocarbons" xml:space="preserve"><value>Présence d'hydrocarbures résiduels</value></data>
+  <data name="Ptw_ToolingSummary" xml:space="preserve"><value>Outillage prévu</value></data>
+  <data name="Ptw_Section_ConfinedSpace" xml:space="preserve"><value>Espace confiné (Confined Space)</value></data>
+  <data name="Ptw_EquipmentTag" xml:space="preserve"><value>Repère équipement (Tag)</value></data>
+  <data name="Ptw_OxygenPct" xml:space="preserve"><value>Oxygène (% O2)</value></data>
+  <data name="Ptw_H2sPpm" xml:space="preserve"><value>H2S (ppm)</value></data>
+  <data name="Ptw_StandbyAttendant" xml:space="preserve"><value>Surveillant d'entrée</value></data>
+  <data name="Ptw_RescuePlanRef" xml:space="preserve"><value>Référence du plan de sauvetage</value></data>
+  <data name="Ptw_Section_Excavation" xml:space="preserve"><value>Excavation</value></data>
+  <data name="Ptw_MaxDepthMeters" xml:space="preserve"><value>Profondeur maximale (m)</value></data>
+  <data name="Ptw_UtilityPlansVerified" xml:space="preserve"><value>Plans des réseaux enterrés vérifiés</value></data>
+  <data name="Ptw_ShoringMethod" xml:space="preserve"><value>Méthode de blindage / étaiement</value></data>
+  <data name="Ptw_GasTestRequired" xml:space="preserve"><value>Test gaz requis</value></data>
+  <data name="Ptw_Section_ElectricalLoto" xml:space="preserve"><value>Consignation électrique (LOTO)</value></data>
+  <data name="Ptw_VoltageLevel" xml:space="preserve"><value>Niveau de tension</value></data>
+  <data name="Ptw_LotoTagCode" xml:space="preserve"><value>Code cadenas / étiquette LOTO</value></data>
+  <data name="Ptw_VoltageAbsenceVerified" xml:space="preserve"><value>Vérification d'absence de tension (VAT) effectuée</value></data>
+  <data name="Ptw_QualificationCode" xml:space="preserve"><value>Code habilitation électrique</value></data>
+  <data name="Ptw_Section_Radiography" xml:space="preserve"><value>Radiographie industrielle</value></data>
+  <data name="Ptw_SourceType" xml:space="preserve"><value>Type de source radioactive</value></data>
+  <data name="Ptw_ExclusionRadiusMeters" xml:space="preserve"><value>Rayon d'exclusion (m)</value></data>
+  <data name="Ptw_OffShiftWindow" xml:space="preserve"><value>Fenêtre hors quart</value></data>
+  <data name="Ptw_RadiationOfficer" xml:space="preserve"><value>Personne compétente en radioprotection (PCR)</value></data>
+  <data name="Ptw_Certificates" xml:space="preserve"><value>Certificats associés</value></data>
+  <data name="Ptw_CertificateType" xml:space="preserve"><value>Type de certificat</value></data>
+  <data name="Ptw_CertificateNumber" xml:space="preserve"><value>Numéro de certificat</value></data>
+  <data name="Ptw_CertificateNotes" xml:space="preserve"><value>Observations</value></data>
+  <data name="Ptw_AddCertificate" xml:space="preserve"><value>Joindre un certificat</value></data>
+  <data name="Ptw_SaveDraft" xml:space="preserve"><value>Enregistrer en brouillon</value></data>
+  <data name="Ptw_SubmitNow" xml:space="preserve"><value>Soumettre pour validation</value></data>
+  <data name="Ptw_Approve" xml:space="preserve"><value>Approuver</value></data>
+  <data name="Ptw_Reject" xml:space="preserve"><value>Rejeter</value></data>
+  <data name="Ptw_RejectionReason" xml:space="preserve"><value>Motif du rejet</value></data>
+  <data name="Ptw_AuditTrail" xml:space="preserve"><value>Journal d'audit du permis</value></data>
+  <data name="Ptw_AuditDate" xml:space="preserve"><value>Date (UTC)</value></data>
+  <data name="Ptw_AuditActor" xml:space="preserve"><value>Acteur</value></data>
+  <data name="Ptw_AuditAction" xml:space="preserve"><value>Action</value></data>
+  <data name="Ptw_AuditComment" xml:space="preserve"><value>Commentaire</value></data>
+</root>

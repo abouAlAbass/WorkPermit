@@ -27,7 +27,7 @@ builder.Services.AddSignalR();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddLocalization();
 
 builder.Services.AddAntiforgery(options =>
 {
@@ -55,18 +55,31 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AllowAnonymousToPage("/Auth/ForgotPassword");
     options.Conventions.AllowAnonymousToPage("/Auth/ResetPassword");
     options.Conventions.AllowAnonymousToPage("/Auth/AccessDenied");
+    options.Conventions.AllowAnonymousToPage("/Settings/Culture");
     options.Conventions.AllowAnonymousToPage("/Error");
 });
 
 var app = builder.Build();
 
-var supportedCultures = new[] { new CultureInfo("fr-FR"), new CultureInfo("fr") };
-app.UseRequestLocalization(new RequestLocalizationOptions
+var supportedCultures = new[]
+{
+    new CultureInfo("fr-FR"),
+    new CultureInfo("fr"),
+    new CultureInfo("en-US"),
+    new CultureInfo("en")
+};
+var localizationOptions = new RequestLocalizationOptions
 {
     DefaultRequestCulture = new RequestCulture("fr-FR"),
     SupportedCultures = supportedCultures,
     SupportedUICultures = supportedCultures
-});
+};
+localizationOptions.RequestCultureProviders =
+[
+    new CookieRequestCultureProvider(),
+    new AcceptLanguageHeaderRequestCultureProvider()
+];
+app.UseRequestLocalization(localizationOptions);
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();
@@ -89,14 +102,17 @@ app.MapHealthChecks("/health").AllowAnonymous();
 app.MapHub<NotificationHub>("/hubs/notifications");
 app.MapRazorPages();
 
-if (app.Configuration.GetValue("Database:SeedOnStartup", false) ||
-    args.Contains("--seed-only", StringComparer.OrdinalIgnoreCase))
+var isSeedOnly = args.Any(a =>
+    a.Equals("--seed-only", StringComparison.OrdinalIgnoreCase) ||
+    a.StartsWith("--seed-only=", StringComparison.OrdinalIgnoreCase));
+
+if (app.Configuration.GetValue("Database:SeedOnStartup", false) || isSeedOnly)
 {
     using var scope = app.Services.CreateScope();
     var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
     await seeder.SeedAsync();
 
-    if (args.Contains("--seed-only", StringComparer.OrdinalIgnoreCase))
+    if (isSeedOnly)
     {
         return;
     }

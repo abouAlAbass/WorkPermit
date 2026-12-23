@@ -2,9 +2,11 @@
     var theme = await ThemeResolver.ResolveAsync(Context, Context.RequestAborted);
     var csrfToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
     var title = ViewData["Title"] as string ?? L["AppTitle"].Value;
+    var currentLang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToUpperInvariant();
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 <!DOCTYPE html>
-<html lang="fr"
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
       data-bs-theme="@theme.DataBsTheme"
       data-theme-mode="@theme.DataThemeMode"
       data-brand-color="@theme.BrandColorKey"
@@ -24,6 +26,29 @@
   <main class="wp-auth-wrapper">
     <div class="wp-auth-card card shadow-sm">
       <div class="card-body p-4">
+        <div class="d-flex justify-content-end mb-2">
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["Language_Label"]">
+              <i class="bi bi-translate me-1"></i>@currentLang
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <form method="post" asp-page="/Settings/Culture">
+                  <input type="hidden" name="culture" value="fr-FR" />
+                  <input type="hidden" name="returnUrl" value="@currentUrl" />
+                  <button type="submit" class="dropdown-item @(currentLang == "FR" ? "active" : "")">@L["Language_French"]</button>
+                </form>
+              </li>
+              <li>
+                <form method="post" asp-page="/Settings/Culture">
+                  <input type="hidden" name="culture" value="en-US" />
+                  <input type="hidden" name="returnUrl" value="@currentUrl" />
+                  <button type="submit" class="dropdown-item @(currentLang == "EN" ? "active" : "")">@L["Language_English"]</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
         @RenderBody()
       </div>
     </div>
