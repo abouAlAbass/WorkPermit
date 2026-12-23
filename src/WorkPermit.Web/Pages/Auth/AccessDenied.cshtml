@@ -1,0 +1,11 @@
+@page
+@model WorkPermit.Web.Pages.Auth.AccessDeniedModel
+@{
+    ViewData["Title"] = L["Auth_AccessDeniedTitle"];
+}
+<div class="text-center py-5">
+  <i class="bi bi-shield-exclamation text-danger fs-1"></i>
+  <h1 class="h3 mt-3">@L["Auth_AccessDeniedTitle"]</h1>
+  <p class="text-body-secondary">@L["Auth_AccessDeniedMessage"]</p>
+  <a asp-page="/Index" class="btn btn-primary">@L["Common_BackToHome"]</a>
+</div>

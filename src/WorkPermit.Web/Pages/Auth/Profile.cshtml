@@ -1,0 +1,51 @@
+@page
+@model WorkPermit.Web.Pages.Auth.ProfileModel
+@{
+    ViewData["Title"] = L["Profile_Title"];
+    ViewData["Breadcrumb"] = L["Profile_Title"];
+}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h1 class="h5 mb-0">@L["Profile_Title"]</h1>
+      </div>
+      <div class="card-body">
+        @if (Model.Profile is not null)
+        {
+          <div class="mb-3">
+            <span class="badge text-bg-secondary me-1">@Model.Profile.Email</span>
+            @foreach (var role in Model.Profile.Roles)
+            {
+              <span class="badge text-bg-primary me-1">@role</span>
+            }
+          </div>
+        }
+
+        <form method="post">
+          <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+          <div class="mb-3">
+            <label asp-for="Input.FirstName" class="form-label">@L["Profile_FirstName"]</label>
+            <input asp-for="Input.FirstName" class="form-control @(ViewData.ModelState["Input.FirstName"]?.Errors.Count > 0 ? "is-invalid" : string.Empty)" />
+            <span asp-validation-for="Input.FirstName" class="invalid-feedback"></span>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="Input.LastName" class="form-label">@L["Profile_LastName"]</label>
+            <input asp-for="Input.LastName" class="form-control @(ViewData.ModelState["Input.LastName"]?.Errors.Count > 0 ? "is-invalid" : string.Empty)" />
+            <span asp-validation-for="Input.LastName" class="invalid-feedback"></span>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="Input.PhoneNumber" class="form-label">@L["Profile_PhoneNumber"]</label>
+            <input asp-for="Input.PhoneNumber" class="form-control @(ViewData.ModelState["Input.PhoneNumber"]?.Errors.Count > 0 ? "is-invalid" : string.Empty)" />
+            <span asp-validation-for="Input.PhoneNumber" class="invalid-feedback"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

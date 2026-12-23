@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>WorkPermit.Domain</RootNamespace>
+    <AssemblyName>WorkPermit.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,76 @@
+@page
+@model WorkPermit.Web.Pages.Logs.AuditModel
+@{
+    ViewData["Title"] = L["Nav_Logs"];
+    ViewData["Breadcrumb"] = L["Nav_Logs"];
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Audit</h1>
+  <a asp-page="/Logs/Index" class="btn btn-outline-secondary btn-sm">JSON Logs</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3">
+    <input type="text" name="entityName" value="@Model.EntityName" class="form-control form-control-sm" placeholder="Entity" />
+  </div>
+  <div class="col-md-2">
+    <input type="text" name="action" value="@Model.ActionFilter" class="form-control form-control-sm" placeholder="Action" />
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="CorrelationId" />
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  @if (Model.Items.Items.Count == 0)
+  {
+    <partial name="_EmptyState" model="null" />
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>UTC</th>
+            <th>User</th>
+            <th>Action</th>
+            <th>Entity</th>
+            <th>CorrelationId</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var item in Model.Items.Items)
+          {
+            <tr>
+              <td class="text-nowrap small">@item.TimestampUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+              <td>@(item.UserName ?? "system")</td>
+              <td><span class="badge text-bg-secondary">@item.Action</span></td>
+              <td>
+                <div>@item.EntityName <code>@item.EntityId</code></div>
+                @if (!string.IsNullOrWhiteSpace(item.NewValuesJson) || !string.IsNullOrWhiteSpace(item.OldValuesJson))
+                {
+                  <details class="small text-body-secondary">
+                    <summary>Diff</summary>
+                    @if (!string.IsNullOrWhiteSpace(item.OldValuesJson))
+                    {
+                      <div>Before: <code>@item.OldValuesJson</code></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(item.NewValuesJson))
+                    {
+                      <div>After: <code>@item.NewValuesJson</code></div>
+                    }
+                  </details>
+                }
+              </td>
+              <td><code>@item.CorrelationId</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

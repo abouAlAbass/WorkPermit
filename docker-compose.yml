@@ -1,0 +1,26 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: workpermit-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${WORKPERMIT_SQL_PASSWORD:-WorkPermit_Dev_2026!}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - workpermit_sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: workpermit-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  workpermit_sqldata:

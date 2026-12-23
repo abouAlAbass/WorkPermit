@@ -1,0 +1,6 @@
+{
+  "WorkPermit.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\WorkPermit\\src\\WorkPermit.Application",
+  "WorkPermit.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\WorkPermit\\src\\WorkPermit.Domain",
+  "WorkPermit.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\WorkPermit\\src\\WorkPermit.Infrastructure",
+  "WorkPermit.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\WorkPermit\\src\\WorkPermit.Web"
+}

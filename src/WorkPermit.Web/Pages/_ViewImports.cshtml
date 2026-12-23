@@ -1,0 +1,12 @@
+@using Microsoft.AspNetCore.Antiforgery
+@using Microsoft.Extensions.Localization
+@using WorkPermit.Application.Common.Interfaces
+@using WorkPermit.Domain.Enums
+@using WorkPermit.Domain.Security
+@using WorkPermit.Web.Helpers
+@using WorkPermit.Web.Resources
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IStringLocalizer<SharedResources> L
+@inject ICurrentUserService CurrentUser
+@inject IAntiforgery Antiforgery
+@inject IThemeResolver ThemeResolver

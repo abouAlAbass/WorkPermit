@@ -1,0 +1,76 @@
+@page "{id:guid?}"
+@model WorkPermit.Web.Pages.EmailTemplates.EditModel
+@{
+    ViewData["Title"] = L["Nav_EmailTemplates"];
+    ViewData["Breadcrumb"] = L["Nav_EmailTemplates"];
+}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="post">
+      <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+      <input type="hidden" asp-for="Input.Id" />
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label asp-for="Input.Code" class="form-label">Code</label>
+          <input asp-for="Input.Code" class="form-control" />
+          <span asp-validation-for="Input.Code" class="invalid-feedback d-block"></span>
+        </div>
+        <div class="col-md-2">
+          <label asp-for="Input.Language" class="form-label">Lang</label>
+          <input asp-for="Input.Language" class="form-control" />
+        </div>
+        <div class="col-md-6">
+          <label asp-for="Input.Name" class="form-label">Name</label>
+          <input asp-for="Input.Name" class="form-control" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label asp-for="Input.SubjectTemplate" class="form-label">Subject</label>
+        <input asp-for="Input.SubjectTemplate" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label asp-for="Input.HtmlBodyTemplate" class="form-label">HTML</label>
+        <textarea asp-for="Input.HtmlBodyTemplate" rows="6" class="form-control font-monospace"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label asp-for="Input.TextBodyTemplate" class="form-label">Text</label>
+        <textarea asp-for="Input.TextBodyTemplate" rows="4" class="form-control font-monospace"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label asp-for="Input.AllowedVariablesJson" class="form-label">Variables JSON</label>
+        <input asp-for="Input.AllowedVariablesJson" class="form-control font-monospace" />
+      </div>
+
+      <div class="form-check mb-3">
+        <input asp-for="Input.ContainsSensitiveContent" class="form-check-input" />
+        <label asp-for="Input.ContainsSensitiveContent" class="form-check-label">Sensitive</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+      <a asp-page="/EmailTemplates/Index" class="btn btn-outline-secondary">@L["Common_Cancel"]</a>
+    </form>
+  </div>
+</div>
+
+@if (Model.Input.Id.HasValue)
+{
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form method="post" asp-page-handler="SendTest" class="row g-2 align-items-end">
+        <input type="hidden" asp-for="Input.Id" />
+        <div class="col-md-6">
+          <label asp-for="TestRecipientEmail" class="form-label">Test Email</label>
+          <input asp-for="TestRecipientEmail" type="email" class="form-control" />
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-outline-primary"><i class="bi bi-send me-1"></i>Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

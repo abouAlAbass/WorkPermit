@@ -1,0 +1,15 @@
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.csproj.AssemblyReference.cache
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.AssemblyInfoInputs.cache
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.AssemblyInfo.cs
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.csproj.CoreCompileInputs.cache
+C:\WorkPermit\src\WorkPermit.Application\bin\Debug\net10.0\WorkPermit.Application.deps.json
+C:\WorkPermit\src\WorkPermit.Application\bin\Debug\net10.0\WorkPermit.Application.dll
+C:\WorkPermit\src\WorkPermit.Application\bin\Debug\net10.0\WorkPermit.Application.pdb
+C:\WorkPermit\src\WorkPermit.Application\bin\Debug\net10.0\WorkPermit.Domain.dll
+C:\WorkPermit\src\WorkPermit.Application\bin\Debug\net10.0\WorkPermit.Domain.pdb
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPerm.90276F83.Up2Date
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.dll
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\refint\WorkPermit.Application.dll
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\WorkPermit.Application.pdb
+C:\WorkPermit\src\WorkPermit.Application\obj\Debug\net10.0\ref\WorkPermit.Application.dll

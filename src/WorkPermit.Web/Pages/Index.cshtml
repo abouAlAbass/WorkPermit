@@ -1,0 +1,82 @@
+@page
+@model WorkPermit.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = L["Nav_Dashboard"];
+}
+<h1 class="h4 mb-4">@L["Nav_Dashboard"]</h1>
+
+@if (Model.Summary is not null)
+{
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-body-secondary small">@L["Nav_Users"]</div>
+          <div class="fs-3 fw-bold text-primary">@Model.Summary.ActiveUsersCount</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-body-secondary small">@L["Nav_Departments"]</div>
+          <div class="fs-3 fw-bold">@Model.Summary.DepartmentsCount</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-body-secondary small">@L["Nav_EmailQueue"] (Failed)</div>
+          <div class="fs-3 fw-bold @(Model.Summary.FailedEmailsCount > 0 ? "text-danger" : "text-success")">@Model.Summary.FailedEmailsCount</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-body-secondary small">@L["Nav_EmailQueue"] (Pending)</div>
+          <div class="fs-3 fw-bold">@Model.Summary.PendingEmailsCount</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>@L["Nav_Logs"] (Error)</span>
+      @if (CurrentUser.HasPermission(Permissions.LogsRead))
+      {
+        <a asp-page="/Logs/Index" asp-route-level="Error" class="btn btn-outline-primary btn-sm">@L["Nav_Logs"]</a>
+      }
+    </div>
+    @if (Model.Summary.RecentErrors.Count == 0)
+    {
+      <partial name="_EmptyState" model="null" />
+    }
+    else
+    {
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th>UTC</th>
+              <th>Request</th>
+              <th>CorrelationId</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var err in Model.Summary.RecentErrors)
+            {
+              <tr>
+                <td class="small text-nowrap">@err.TimestampUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@(err.RequestName ?? err.Message)</td>
+                <td><code>@(err.CorrelationId ?? "-")</code></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

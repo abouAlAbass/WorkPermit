@@ -1,0 +1,82 @@
+@page
+@model WorkPermit.Web.Pages.Logs.IndexModel
+@{
+    ViewData["Title"] = L["Nav_Logs"];
+    ViewData["Breadcrumb"] = L["Nav_Logs"];
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">@L["Nav_Logs"]</h1>
+  @if (CurrentUser.HasPermission(Permissions.AuditLogsRead))
+  {
+    <a asp-page="/Logs/Audit" class="btn btn-outline-primary btn-sm">Audit trail</a>
+  }
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-2">
+    <select name="level" class="form-select form-select-sm">
+      <option value="">-- Level --</option>
+      <option value="Information" selected="@(Model.Level == "Information")">Information</option>
+      <option value="Warning" selected="@(Model.Level == "Warning")">Warning</option>
+      <option value="Error" selected="@(Model.Level == "Error")">Error</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="requestName" value="@Model.RequestName" class="form-control form-control-sm" placeholder="Request" />
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="correlationId" value="@Model.CorrelationId" class="form-control form-control-sm" placeholder="CorrelationId" />
+  </div>
+  <div class="col-md-2">
+    <input type="text" name="userId" value="@Model.UserId" class="form-control form-control-sm" placeholder="UserId" />
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary btn-sm">@L["Common_Search"]</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  @if (Model.Entries.Items.Count == 0)
+  {
+    <partial name="_EmptyState" model="null" />
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>UTC</th>
+            <th>Level</th>
+            <th>Request</th>
+            <th>Outcome</th>
+            <th>CorrelationId</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var entry in Model.Entries.Items)
+          {
+            <tr>
+              <td class="text-nowrap small">@entry.TimestampUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+              <td><span class="badge @(entry.Level == "Error" ? "text-bg-danger" : entry.Level == "Warning" ? "text-bg-warning" : "text-bg-secondary")">@entry.Level</span></td>
+              <td>
+                <div>@(entry.RequestName ?? entry.Message)</div>
+                @if (!string.IsNullOrWhiteSpace(entry.ExceptionDetail))
+                {
+                  <details class="small text-danger mt-1">
+                    <summary>Exception</summary>
+                    <pre class="mb-0 small">@entry.ExceptionDetail</pre>
+                  </details>
+                }
+              </td>
+              <td>@(entry.Outcome ?? "-")</td>
+              <td><code>@(entry.CorrelationId ?? "-")</code></td>
+              <td>@(entry.DurationMs.HasValue ? $"{entry.DurationMs} ms" : "-")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

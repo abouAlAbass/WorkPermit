@@ -1,0 +1,50 @@
+@page "{id:guid?}"
+@model WorkPermit.Web.Pages.Roles.EditModel
+@{
+    ViewData["Title"] = L["Nav_Roles"];
+    ViewData["Breadcrumb"] = L["Nav_Roles"];
+}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+      <input type="hidden" asp-for="Input.Id" />
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-5">
+          <label asp-for="Input.Name" class="form-label">Name</label>
+          <input asp-for="Input.Name" class="form-control" readonly="@Model.IsSystemRole" />
+        </div>
+        <div class="col-md-7">
+          <label asp-for="Input.Description" class="form-label">Description</label>
+          <input asp-for="Input.Description" class="form-control" />
+        </div>
+      </div>
+
+      <h2 class="h6 mb-3">Permissions</h2>
+      <div class="row g-3 mb-4">
+        @foreach (var group in Permissions.All.GroupBy(p => p.Group))
+        {
+          <div class="col-md-6 col-lg-4">
+            <div class="border rounded p-3 h-100">
+              <div class="fw-semibold mb-2">@group.Key</div>
+              @foreach (var perm in group)
+              {
+                var isChecked = Model.Input.PermissionsList.Contains(perm.Code, StringComparer.Ordinal);
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="Input.PermissionsList" value="@perm.Code" id="perm-@perm.Code.Replace('.', '-')" checked="@isChecked" />
+                  <label class="form-check-label small" for="perm-@perm.Code.Replace('.', '-')">
+                    <code>@perm.Code</code>
+                  </label>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+      <a asp-page="/Roles/Index" class="btn btn-outline-secondary">@L["Common_Cancel"]</a>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+@page
+@model WorkPermit.Web.Pages.Settings.IndexModel
+@{
+    ViewData["Title"] = L["Settings_Title"];
+    ViewData["Breadcrumb"] = L["Settings_Title"];
+}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h1 class="h5 mb-0">@L["Settings_Title"]</h1>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+          <div class="mb-4">
+            <label asp-for="Input.DefaultTheme" class="form-label">@L["Settings_DefaultTheme"]</label>
+            <select asp-for="Input.DefaultTheme" class="form-select">
+              <option value="@ThemeMode.System">@L["Theme_System"]</option>
+              <option value="@ThemeMode.Light">@L["Theme_Light"]</option>
+              <option value="@ThemeMode.Dark">@L["Theme_Dark"]</option>
+              <option value="@ThemeMode.CorporateBlue">@L["Theme_CorporateBlue"]</option>
+              <option value="@ThemeMode.EmeraldSlate">@L["Theme_EmeraldSlate"]</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label d-block">@L["Settings_BrandColor"]</label>
+            <div class="row g-2">
+              @foreach (var color in Model.BrandColorKeys)
+              {
+                <div class="col-6 col-md-3">
+                  <div class="form-check border rounded p-2">
+                    <input class="form-check-input" type="radio" asp-for="Input.BrandColorKey" value="@color" id="brand-@color" />
+                    <label class="form-check-label d-flex align-items-center gap-2" for="brand-@color">
+                      <span class="brand-swatch brand-swatch-@color"></span>
+                      <span class="text-capitalize">@color</span>
+                    </label>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

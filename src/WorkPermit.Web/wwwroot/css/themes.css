@@ -1,0 +1,154 @@
+/* WorkPermit Theme Tokens (Bootstrap 5.3 + WCAG 2.1 AA Brand Palettes) */
+
+:root {
+  --wp-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wp-sidebar-width: 16rem;
+  --wp-topbar-height: 3.75rem;
+  --bs-body-font-family: var(--wp-font-sans);
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-sm: 0.375rem;
+  --bs-border-radius-lg: 0.75rem;
+}
+
+/* Theme 1: Light (Default) */
+[data-bs-theme="light"] {
+  --bs-body-bg: #f8fafc;
+  --bs-body-color: #0f172a;
+  --bs-secondary-bg: #ffffff;
+  --bs-tertiary-bg: #f1f5f9;
+  --bs-border-color: #e2e8f0;
+  --wp-sidebar-bg: #ffffff;
+  --wp-sidebar-color: #1e293b;
+  --wp-topbar-bg: #ffffff;
+}
+
+/* Theme 2: Dark */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0f172a;
+  --bs-body-color: #f1f5f9;
+  --bs-secondary-bg: #1e293b;
+  --bs-tertiary-bg: #334155;
+  --bs-border-color: #334155;
+  --wp-sidebar-bg: #111827;
+  --wp-sidebar-color: #e2e8f0;
+  --wp-topbar-bg: #1e293b;
+}
+
+/* Theme 3: Corporate Blue */
+[data-bs-theme="corporate-blue"] {
+  color-scheme: light;
+  --bs-body-bg: #f0f5fb;
+  --bs-body-color: #0c1d36;
+  --bs-secondary-bg: #ffffff;
+  --bs-tertiary-bg: #e1ecf8;
+  --bs-border-color: #c7d9ee;
+  --wp-sidebar-bg: #0f294a;
+  --wp-sidebar-color: #f1f5f9;
+  --wp-topbar-bg: #ffffff;
+}
+
+/* Theme 4: Emerald Slate */
+[data-bs-theme="emerald-slate"] {
+  color-scheme: light;
+  --bs-body-bg: #f2f7f5;
+  --bs-body-color: #10241d;
+  --bs-secondary-bg: #ffffff;
+  --bs-tertiary-bg: #e2efe9;
+  --bs-border-color: #c5dfd4;
+  --wp-sidebar-bg: #0f2f26;
+  --wp-sidebar-color: #ecfdf5;
+  --wp-topbar-bg: #ffffff;
+}
+
+/* 8 Pre-validated WCAG 2.1 AA Organization Brand Color Palettes */
+[data-brand-color="indigo"] {
+  --bs-primary: #3730a3;
+  --bs-primary-rgb: 55, 48, 163;
+  --wp-primary-hover: #312e81;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="blue"] {
+  --bs-primary: #1d4ed8;
+  --bs-primary-rgb: 29, 78, 216;
+  --wp-primary-hover: #1e40af;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="teal"] {
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --wp-primary-hover: #115e59;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="emerald"] {
+  --bs-primary: #047857;
+  --bs-primary-rgb: 4, 120, 87;
+  --wp-primary-hover: #065f46;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="amber"] {
+  --bs-primary: #b45309;
+  --bs-primary-rgb: 180, 83, 9;
+  --wp-primary-hover: #92400e;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="crimson"] {
+  --bs-primary: #be123c;
+  --bs-primary-rgb: 190, 18, 60;
+  --wp-primary-hover: #9f1239;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="purple"] {
+  --bs-primary: #6d28d9;
+  --bs-primary-rgb: 109, 40, 217;
+  --wp-primary-hover: #5b21b6;
+  --wp-primary-contrast: #ffffff;
+}
+
+[data-brand-color="slate"] {
+  --bs-primary: #334155;
+  --bs-primary-rgb: 51, 65, 85;
+  --wp-primary-hover: #1e293b;
+  --wp-primary-contrast: #ffffff;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-color: var(--wp-primary-contrast);
+  --bs-btn-hover-bg: var(--wp-primary-hover);
+  --bs-btn-hover-border-color: var(--wp-primary-hover);
+  --bs-btn-active-bg: var(--wp-primary-hover);
+  --bs-btn-active-border-color: var(--wp-primary-hover);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-hover-color: var(--wp-primary-contrast);
+}
+
+.brand-swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  vertical-align: middle;
+  border: 1px solid var(--bs-border-color);
+}
+
+.brand-swatch-indigo { background-color: #3730a3; }
+.brand-swatch-blue { background-color: #1d4ed8; }
+.brand-swatch-teal { background-color: #0f766e; }
+.brand-swatch-emerald { background-color: #047857; }
+.brand-swatch-amber { background-color: #b45309; }
+.brand-swatch-crimson { background-color: #be123c; }
+.brand-swatch-purple { background-color: #6d28d9; }
+.brand-swatch-slate { background-color: #334155; }

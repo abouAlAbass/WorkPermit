@@ -1,0 +1,5 @@
+@model string?
+<div class="text-center py-5 text-body-secondary">
+  <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+  <p class="mb-0">@(string.IsNullOrWhiteSpace(Model) ? L["Common_EmptyState"].Value : Model)</p>
+</div>

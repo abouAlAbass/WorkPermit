@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkPermit.Domain/WorkPermit.Domain.csproj" />
+    <Project Path="src/WorkPermit.Application/WorkPermit.Application.csproj" />
+    <Project Path="src/WorkPermit.Infrastructure/WorkPermit.Infrastructure.csproj" />
+    <Project Path="src/WorkPermit.Web/WorkPermit.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorkPermit.Domain.Tests/WorkPermit.Domain.Tests.csproj" />
+    <Project Path="tests/WorkPermit.Application.Tests/WorkPermit.Application.Tests.csproj" />
+    <Project Path="tests/WorkPermit.Integration.Tests/WorkPermit.Integration.Tests.csproj" />
+    <Project Path="tests/WorkPermit.Architecture.Tests/WorkPermit.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

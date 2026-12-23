@@ -1,0 +1,120 @@
+(() => {
+  "use strict";
+
+  const THEME_COOKIE_NAME = "WorkPermit.Theme";
+
+  function resolveEffectiveTheme(mode) {
+    if (mode === "system") {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    return mode;
+  }
+
+  function applyTheme(mode) {
+    const effective = resolveEffectiveTheme(mode);
+    document.documentElement.setAttribute("data-bs-theme", effective);
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.cookie = `${THEME_COOKIE_NAME}=${encodeURIComponent(mode)}; path=/; max-age=31536000; SameSite=Lax`;
+  }
+
+  function getAntiforgeryToken() {
+    const meta = document.querySelector('meta[name="request-verification-token"]');
+    return meta ? meta.getAttribute("content") : null;
+  }
+
+  // Attach Antiforgery token to all htmx non-GET requests
+  document.addEventListener("htmx:configRequest", (event) => {
+    const token = getAntiforgeryToken();
+    if (token) {
+      event.detail.headers["RequestVerificationToken"] = token;
+    }
+  });
+
+  // Theme selector buttons
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-theme-select]");
+    if (!btn) {
+      return;
+    }
+
+    const mode = btn.getAttribute("data-theme-select");
+    if (!mode) {
+      return;
+    }
+
+    applyTheme(mode);
+
+    const token = getAntiforgeryToken();
+    const isAuthenticated = document.documentElement.getAttribute("data-authenticated") === "true";
+    if (isAuthenticated && token) {
+      const formData = new FormData();
+      formData.append("theme", mode);
+      fetch("/Settings/Theme", {
+        method: "POST",
+        headers: { "RequestVerificationToken": token },
+        body: formData
+      }).catch(() => {});
+    }
+  });
+
+  // React to OS theme change when in "system" mode
+  if (window.matchMedia) {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    mediaQuery.addEventListener("change", () => {
+      if (document.documentElement.getAttribute("data-theme-mode") === "system") {
+        applyTheme("system");
+      }
+    });
+  }
+
+  // Auto-show Bootstrap toasts & connect SignalR notifications when authenticated
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".toast[data-wp-autohide='true']").forEach((el) => {
+      if (window.bootstrap && window.bootstrap.Toast) {
+        new window.bootstrap.Toast(el).show();
+      }
+    });
+
+    const isAuthenticated = document.documentElement.getAttribute("data-authenticated") === "true";
+    if (isAuthenticated && window.signalR) {
+      const connection = new window.signalR.HubConnectionBuilder()
+        .withUrl("/hubs/notifications")
+        .withAutomaticReconnect()
+        .build();
+
+      connection.on("ReceiveNotification", (payload) => {
+        const badge = document.getElementById("wp-notification-badge");
+        if (badge) {
+          const current = parseInt(badge.textContent || "0", 10) || 0;
+          badge.textContent = String(current + 1);
+          badge.classList.remove("d-none");
+        }
+
+        const container = document.getElementById("wp-toast-container");
+        if (container && window.bootstrap && window.bootstrap.Toast) {
+          const toast = document.createElement("div");
+          toast.className = "toast";
+          toast.setAttribute("role", "status");
+          toast.setAttribute("aria-live", "polite");
+          const header = document.createElement("div");
+          header.className = "toast-header";
+          const title = document.createElement("strong");
+          title.className = "me-auto";
+          title.textContent = payload.title || "Notification";
+          header.appendChild(title);
+          const body = document.createElement("div");
+          body.className = "toast-body";
+          body.textContent = payload.message || "";
+          toast.appendChild(header);
+          toast.appendChild(body);
+          container.appendChild(toast);
+          new window.bootstrap.Toast(toast).show();
+        }
+      });
+
+      connection.start().catch(() => {});
+    }
+  });
+})();
